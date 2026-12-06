@@ -94,6 +94,19 @@
     .steps .sub li{padding-inline-start:1rem;position:relative;counter-increment:none}
     .steps .sub li::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--teal);inset-inline-start:0;top:.8rem}
 
+    .card{border:1px solid var(--line);background:#fff;padding:1.2rem 1.3rem 1.3rem}
+    .card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin-bottom:.9rem}
+    .badge{background:var(--ink);color:#fff;font-size:.86rem;font-weight:600;padding:.25rem .9rem;border-radius:99px}
+    .card-top p{font-size:.95rem;color:#3a3299;font-weight:600}
+    .claim{display:grid;grid-template-columns:11rem 1fr;gap:.5rem .6rem}
+    .claim dt{background:#e4e4f2;color:#3a3299;font-weight:600;padding:.65rem .9rem;border-radius:4px;display:flex;align-items:center}
+    .claim dd{margin:0;border:1px solid var(--line);border-radius:4px;padding:.65rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem}
+    .claim dd .ltr{direction:ltr;unicode-bidi:isolate}
+    .claim .ok{background:#dcefea;color:var(--teal);font-size:.86rem;font-weight:600;padding:.1rem .7rem;border-radius:99px}
+    .claim dt.verdict{background:#3a3299;color:#fff}
+    .claim dd.verdict{border:2px solid #3a3299;color:#3a3299;font-weight:700;font-size:1.06rem}
+    .claim dd .stack{display:grid;gap:.1rem}
+    .claim dd .stack .ltr{text-align:right}
     .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.8rem;margin-top:1.5rem}
     .file{display:flex;flex-direction:column;gap:.2rem;border:1px solid var(--line);background:#fff;padding:.95rem 1.1rem;text-decoration:none;color:var(--ink);transition:border-color .15s}
     .file:hover{border-color:var(--teal)}
@@ -130,6 +143,8 @@
       .prompt{padding:1rem}
       .prompt-head{align-items:flex-start}
       pre.text{padding:.8rem .85rem}
+      .claim{grid-template-columns:1fr;gap:.25rem}
+      .claim dd{margin-bottom:.45rem}
     }
     @media print{.copy,.toast,.mast nav,.btn{display:none}section{break-inside:avoid-page}}
   </style>
@@ -153,7 +168,7 @@
       <p class="lede">من الفكرة إلى النشر: أين تساعد الأداة، وأين يقرر الباحث. هنا الأوامر التي عرضناها، وملفات سير العمل لتشغيله بنفسك.</p>
       <div class="meta">
         <span>د. فواز خالد العرفج</span><span class="divider" aria-hidden="true"></span>
-        <span>معسكر الذكاء الاصطناعي، مبادرة أحسائي</span><span class="divider" aria-hidden="true"></span>
+        <span>معسكر الذكاء الاصطناعي، مبادرة أحسائي <bdi dir="ltr">AHSA-AI</bdi></span><span class="divider" aria-hidden="true"></span>
         <span>جامعة الملك فيصل</span><span class="divider" aria-hidden="true"></span>
         <span>الاثنين 7 ديسمبر 2026</span>
       </div>
@@ -171,9 +186,10 @@
     </div>
     <nav class="toc" aria-label="المحتويات">
       <a href="#prompts">1. أوامر جاهزة لكل مرحلة</a>
-      <a href="#request">2. مساعد إعداد الطلب</a>
-      <a href="#n8n">3. سير عمل فرز الأدبيات في n8n</a>
-      <a href="#agents">4. أوامر المراحل للوكلاء</a>
+      <a href="#claim">2. بطاقة الادعاء</a>
+      <a href="#request">3. مساعد إعداد الطلب</a>
+      <a href="#n8n">4. سير عمل فرز الأدبيات في n8n</a>
+      <a href="#agents">5. أوامر المراحل للوكلاء</a>
     </nav>
 
     <section id="prompts" aria-labelledby="h-prompts">
@@ -228,9 +244,51 @@ Never modify the original file. Save all outputs to new files.</pre>
       <p class="callout"><strong>حين تكون محكّمًا:</strong> المخطوطة سرية. لا ترفعها، ولا تقرير التحكيم، إلى أداة ذكاء اصطناعي عامة.</p>
     </section>
 
-    <section id="request" aria-labelledby="h-request">
+    <section id="claim" aria-labelledby="h-claim">
       <div class="sec-head">
         <p class="sec-num">02</p>
+        <h2 id="h-claim">بطاقة الادعاء: دقيقتان قبل الكتابة توفّر ساعات أمام المحكّمين</h2>
+        <p>قبل أن تكتب ادعاءً محوريًا، املأ هذه البطاقة من المصدر نفسه، لا من إجابة النموذج.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">مثال مكتمل من حالتنا</span>
+          <p>استخدمها للادعاءات المحورية: الأرقام، والفجوة البحثية، وما يقوم عليه بحثك.</p>
+        </div>
+        <dl class="claim">
+          <dt>الادعاء</dt>
+          <dd>النماذج المدربة مسبقًا أدنى من الخبراء في الاستدلال العددي على التقارير المالية</dd>
+          <dt>المصدر وحالته</dt>
+          <dd><span class="ltr">Chen et al. (2021), EMNLP · <a href="https://doi.org/10.18653/v1/2021.emnlp-main.300">doi:10.18653/v1/2021.emnlp-main.300</a></span><span class="ok">✓ غير مسحوب</span></dd>
+          <dt>العبارة والموضع</dt>
+          <dd><span class="stack"><span class="ltr">"fall far short of expert humans" (abstract)</span><span>الجدول 2: <bdi dir="ltr">61.24%</bdi> مقابل <bdi dir="ltr">91.16%</bdi></span></span></dd>
+          <dt>النطاق والزمن</dt>
+          <dd><span class="ltr">FinQANet (RoBERTa-large) · FinQA dataset · 2021</span></dd>
+          <dt class="verdict">الحكم</dt>
+          <dd class="verdict">يدعم الصياغة المقيّدة كليًا، ولا يدعم التعميم على النماذج الحالية</dd>
+        </dl>
+      </div>
+
+      <div class="prompts" style="margin-top:1.1rem">
+        <article class="prompt">
+          <div class="prompt-head">
+            <div><p class="stage">لبحثك</p><h3>بطاقة فارغة تنسخها في مسودتك</h3></div>
+            <button class="copy" type="button" data-copy="p6">نسخ</button>
+          </div>
+          <pre class="text" id="p6">الادعاء:
+المصدر وحالته (DOI، وهل هو مسحوب):
+العبارة والموضع (نص حرفي، والصفحة أو الجدول):
+النطاق والزمن (النموذج، والبيانات، والسنة):
+الحكم (يدعم كليًا، أو جزئيًا، أو لا يدعم):</pre>
+          <p class="note"><strong>الحكم لك:</strong> المصدر قد يدعم صياغة مقيّدة ولا يدعم تعميمها. اكتب في ورقتك ما يدعمه المصدر فقط.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="request" aria-labelledby="h-request">
+      <div class="sec-head">
+        <p class="sec-num">03</p>
         <h2 id="h-request">مساعد إعداد الطلب: من فكرة إلى ملف معتمد</h2>
         <p>مساعد يحاورك حول فكرتك، ثم يكتب ملف <bdi dir="ltr">request.json</bdi> فيه الأسئلة البحثية، ومعايير الإدراج والاستبعاد، وعبارات البحث. لا يبحث عن أوراق ولا يقرر عنك، ولا يكتب الملف قبل موافقتك.</p>
       </div>
@@ -274,7 +332,7 @@ Never modify the original file. Save all outputs to new files.</pre>
 
     <section id="n8n" aria-labelledby="h-n8n">
       <div class="sec-head">
-        <p class="sec-num">03</p>
+        <p class="sec-num">04</p>
         <h2 id="h-n8n">سير عمل فرز الأدبيات في n8n</h2>
         <p>ترفع الطلب المعتمد، فتمر الأوراق بأربع مراحل ثابتة، ثم ينزل ملف Excel ملوّن حسب الأداة، مع أعداد PRISMA جاهزة للمنهجية.</p>
       </div>
@@ -332,7 +390,7 @@ Never modify the original file. Save all outputs to new files.</pre>
 
     <section id="agents" aria-labelledby="h-agents">
       <div class="sec-head">
-        <p class="sec-num">04</p>
+        <p class="sec-num">05</p>
         <h2 id="h-agents">أوامر المراحل للوكلاء</h2>
         <p>المراحل نفسها مكتوبة أوامرَ لوكيل برمجي، مثل Antigravity، يشغّلها خطوة بخطوة ويحفظ نتيجة كل مرحلة في ملف CSV. للمرجع، أو لمن يفضّل العمل دون n8n.</p>
       </div>
