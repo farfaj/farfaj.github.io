@@ -1,0 +1,759 @@
+{
+  "name": "Literature Review Pipeline (AI in Research workshop)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Your part: upload request.json\n‫ارفع ملف الطلب الذي أعدّه الوكيل ووافقت عليه.‬\n\n‫لا شيء آخر مطلوب منك حتى يصلك ملف النتائج.‬\n\n*Settings: email, AI provider and model.*",
+        "height": 420,
+        "width": 700,
+        "color": 7
+      },
+      "id": "a5c1b915-2b17-4109-8143-3e3e1a161930",
+      "name": "Note 0",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Stage 1: Find (OpenAlex)\n‫يبحث في فهرس مفتوح ومجاني للأبحاث في جميع التخصصات بعبارات البحث المعتمدة، ثم يحذف المكرر والأوراق المسحوبة.‬",
+        "height": 420,
+        "width": 700,
+        "color": 5
+      },
+      "id": "fbc3eb37-7de1-4930-aef8-bfe11c5dcb6a",
+      "name": "Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Stage 2: Verify (Crossref)\n‫يتحقق من كل ورقة عبر معرّفها الرقمي لدى الجهة التي يسجّل فيها الناشرون أبحاثهم، ويستبعد أي ورقة مسحوبة.‬",
+        "height": 420,
+        "width": 700,
+        "color": 4
+      },
+      "id": "5a9141f6-b9bb-40ef-b81c-d0991b623582",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1420,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Stage 3: Enrich (Semantic Scholar)\n‫يضيف ملخصاً من سطر واحد، ورابط الملف المجاني إن وجد، وعدد الاستشهادات المؤثرة.‬",
+        "height": 420,
+        "width": 700,
+        "color": 2
+      },
+      "id": "cb11f893-b70c-4216-9b85-9e588aed0d41",
+      "name": "Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Stage 4: Screen (AI + check)\n‫يقرأ الذكاء الاصطناعي الملخص فقط ويقرر: تضمين أو ربما أو استبعاد، مع اقتباس حرفي من الملخص كدليل.‬\n\n‫ثم يتحقق كود عادي، بدون ذكاء اصطناعي، من وجود الاقتباس فعلاً في الملخص.‬",
+        "height": 520,
+        "width": 900,
+        "color": 6
+      },
+      "id": "c64b3bf8-9ebe-45e5-8b8a-bd0f4863c0df",
+      "name": "Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2900,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Your part: review the Excel\n‫ابدأ بالصفوف المعلّمة للتحقق، ثم راجع قرارات التضمين.‬\n\n‫القرار النهائي لك.‬\n\n*Two sheets: Review (colour-coded by tool) and PRISMA counts.*",
+        "height": 520,
+        "width": 700,
+        "color": 1
+      },
+      "id": "ea8ca260-c7bc-403c-bae8-62e0aaa0f0a1",
+      "name": "Note 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3840,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Literature review pipeline",
+        "formDescription": "Upload the request.json you approved in Stage 0 (Antigravity). The results come back as an Excel file.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "request.json",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".json",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Run the review"
+        }
+      },
+      "id": "65280a96-630a-4926-9cd6-16c48c5b0307",
+      "name": "Upload request",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "b04e34ce-35d4-4f31-89dc-3e7a9bca913b"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ================= SETTINGS (edit these lines only) =================\nconst SETTINGS = {\n  // Sent to OpenAlex and Crossref so they treat us as a polite, identifiable user\n  contact_email: 'your.name@university.edu',\n\n  // AI used in Stage 4 (screening): 'anthropic' or 'openai'\n  llm_provider: 'anthropic',\n  // Model name, e.g. 'claude-haiku-5-5' (Anthropic) or 'gpt-4o-mini' (OpenAI)\n  llm_model: 'claude-haiku-5-5',\n  // Room for the model's thinking plus its answer\n  llm_max_tokens: 3000,\n\n  // Fetch Semantic Scholar paper embeddings (needed later for the map of the field)\n  include_embeddings: false,\n};\n// =====================================================================\n\nreturn $input.all().map(item => ({\n  json: { ...item.json, settings: SETTINGS },\n  binary: item.binary,\n}));\n"
+      },
+      "id": "01248107-18e8-43f9-b757-2e7ae8efb49c",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Read the uploaded request.json and refuse it if anything is missing or unapproved.\nconst item = $input.first();\nconst settings = item.json.settings;\nconst keys = Object.keys(item.binary || {});\n// Newer n8n versions can also keep the uploaded file inside the JSON data\nconst inJson = Object.values(item.json || {}).find(v => v && typeof v === 'object' && v.mimeType && (v.id || v.data));\nif (!keys.length && !inJson) throw new Error('No file was uploaded. Please upload request.json from Stage 0.');\n\nconst buffer = await this.helpers.getBinaryDataBuffer(0, keys.length ? keys[0] : inJson);\nlet req;\ntry {\n  req = JSON.parse(buffer.toString('utf8').replace(/^﻿/, ''));\n} catch (e) {\n  throw new Error('The uploaded file is not valid JSON. Please upload the request.json written by Stage 0.');\n}\n\nconst SIZE = { demo: 25, review: 500, full: 2000 };\nconst TYPES = ['article', 'review', 'preprint', 'book-chapter'];\nconst problems = [];\nconst isText = v => typeof v === 'string' && v.trim().length > 0;\nconst thisYear = new Date().getFullYear();\n\nif (req.schema_version !== '1.0') problems.push('schema_version must be \"1.0\"');\nif (!req.approval || req.approval.approved !== true) problems.push('the request is not approved (approval.approved must be true)');\nif (!isText(req.request_id)) problems.push('request_id is missing');\nif (!isText(req.title)) problems.push('title is missing');\n\nconst rqs = req.research_questions;\nif (!Array.isArray(rqs) || rqs.length < 1 || rqs.length > 3 || !rqs.every(isText)) problems.push('research_questions must list 1 to 3 questions');\n\nconst ic = req.inclusion_criteria;\nif (!Array.isArray(ic) || ic.length < 2 || ic.length > 4 || !ic.every(c => c && isText(c.id) && isText(c.text))) problems.push('inclusion_criteria must list 2 to 4 items, each with id and text');\n\nconst ec = req.exclusion_criteria ?? [];\nif (!Array.isArray(ec) || ec.length > 3 || !ec.every(c => c && isText(c.id) && isText(c.text))) problems.push('exclusion_criteria must list 0 to 3 items, each with id and text');\n\nconst ss = req.search_strings;\nif (!Array.isArray(ss) || ss.length < 1 || ss.length > 5 || !ss.every(s => s && isText(s.id) && isText(s.query))) problems.push('search_strings must list 1 to 5 items, each with id and query');\n\nconst f = req.filters || {};\nif (!Number.isInteger(f.from_year) || !Number.isInteger(f.to_year) || f.from_year > f.to_year || f.to_year > thisYear) problems.push('filters.from_year and filters.to_year must be valid years, from <= to <= this year');\nif (f.types !== undefined && (!Array.isArray(f.types) || !f.types.every(t => TYPES.includes(t)))) problems.push('filters.types may only contain ' + TYPES.join(', '));\nif (f.languages !== undefined && (!Array.isArray(f.languages) || !f.languages.every(l => /^[a-z]{2}$/.test(l)))) problems.push('filters.languages must be two-letter codes such as \"en\"');\n\nif (!(req.size_mode in SIZE)) problems.push('size_mode must be demo, review or full');\n\nif (problems.length) throw new Error('request.json was rejected: ' + problems.join('; '));\n\n// Always trust the size mode, never a larger number typed by hand\nreq.max_results = SIZE[req.size_mode];\nreq.exclusion_criteria = ec;\n\nreturn [{ json: { request: req, settings } }];\n"
+      },
+      "id": "4f5a4dd6-3220-4bea-b36e-354ee4386903",
+      "name": "Read request.json",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage 1 plan: one OpenAlex request per search string and page.\nconst { request, settings } = $input.first().json;\nconst max = request.max_results;\nconst perPage = Math.min(100, max);\nconst pages = Math.ceil(max / perPage);\nconst f = request.filters;\n\nconst filter = [\n  `from_publication_date:${f.from_year}-01-01`,\n  `to_publication_date:${f.to_year}-12-31`,\n  f.types && f.types.length ? `type:${f.types.join('|')}` : null,\n  f.languages && f.languages.length ? `language:${f.languages.join('|')}` : null,\n  'is_retracted:false',\n  'is_paratext:false',\n].filter(Boolean).join(',');\n\nconst out = [];\nfor (const s of request.search_strings) {\n  for (let page = 1; page <= pages; page++) {\n    out.push({ json: { search_id: s.id, search: s.query, filter, per_page: perPage, page, mailto: settings.contact_email } });\n  }\n}\nreturn out;\n"
+      },
+      "id": "13b47aee-c080-4d30-b4e7-f9132d56492d",
+      "name": "Plan OpenAlex searches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.openalex.org/works",
+        "authentication": "genericCredentialType",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          },
+          "timeout": 30000
+        },
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "search",
+              "value": "={{ $json.search }}"
+            },
+            {
+              "name": "filter",
+              "value": "={{ $json.filter }}"
+            },
+            {
+              "name": "per_page",
+              "value": "={{ $json.per_page }}"
+            },
+            {
+              "name": "page",
+              "value": "={{ $json.page }}"
+            },
+            {
+              "name": "mailto",
+              "value": "={{ $json.mailto }}"
+            }
+          ]
+        }
+      },
+      "id": "8f02509b-1017-46d1-a6bf-1e2be67d72bc",
+      "name": "OpenAlex: search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        400
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage 1 result: merge all OpenAlex pages, drop retractions, remove duplicates,\n// keep the best-ranked papers up to the size limit.\nconst plans = $('Plan OpenAlex searches').all();\nconst responses = $input.all();\nconst { request } = $('Read request.json').first().json;\nconst max = request.max_results;\n\nconst doiClean = d => !d ? '' : String(d).trim().toLowerCase()\n  .replace(/^https?:\\/\\/(dx\\.)?doi\\.org\\//, '').replace(/^doi:\\s*/, '');\nconst abstractFrom = inv => {\n  if (!inv) return '';\n  const words = [];\n  for (const [word, positions] of Object.entries(inv)) for (const p of positions) words[p] = word;\n  return words.filter(w => w !== undefined).join(' ').trim();\n};\nconst RETRACTION_TITLE = /^\\s*(retraction|retracted|withdrawn|withdrawal|notice of retraction)\\b/i;\n\n// Group results by search string, keeping each paper's rank\nconst bySearch = {};\nlet identified = 0;\nresponses.forEach((r, i) => {\n  const plan = plans[i].json;\n  const results = (r.json && r.json.results) || [];\n  identified += results.length;\n  (bySearch[plan.search_id] = bySearch[plan.search_id] || []);\n  results.forEach((w, j) => bySearch[plan.search_id].push({ w, rank: (plan.page - 1) * plan.per_page + j + 1 }));\n});\n\n// Take papers in turn from each search (S1 #1, S2 #1, S3 #1, S1 #2 ...)\nconst order = request.search_strings.map(s => s.id);\nconst longest = Math.max(0, ...order.map(id => (bySearch[id] || []).length));\nconst seen = new Map();\nconst papers = [];\nlet duplicates = 0, retracted = 0;\n\nfor (let k = 0; k < longest; k++) {\n  for (const sid of order) {\n    const entry = (bySearch[sid] || [])[k];\n    if (!entry) continue;\n    const w = entry.w;\n    const doi = doiClean(w.doi);\n    const key = w.id || doi;\n    const hit = seen.get(key) || (doi && seen.get('doi:' + doi));\n    if (hit) { duplicates++; if (!hit.found_by.includes(sid)) hit.found_by.push(sid); continue; }\n\n    const title = w.title || w.display_name || '';\n    if (w.is_retracted === true || ['erratum', 'retraction'].includes(w.type) || RETRACTION_TITLE.test(title)) { retracted++; continue; }\n\n    const loc = w.primary_location || {};\n    const src = loc.source || {};\n    const authors = (w.authorships || []).map(a => a.author && a.author.display_name).filter(Boolean);\n    const countries = [...new Set((w.authorships || []).flatMap(a => a.countries || []))];\n    const landing = loc.landing_page_url || '';\n    const arxiv = (landing.match(/arxiv\\.org\\/abs\\/([^\\s?#v]+(?:v\\d+)?)/i) || [])[1] || '';\n\n    const paper = {\n      openalex_id: w.id || '',\n      doi_clean: doi,\n      doi_url: doi ? 'https://doi.org/' + doi : '',\n      title,\n      year: w.publication_year || '',\n      publication_date: w.publication_date || '',\n      type: w.type || '',\n      venue: src.display_name || '',\n      authors: authors.slice(0, 10).join('; ') + (authors.length > 10 ? '; et al.' : ''),\n      countries: countries.join('; '),\n      cited_by_count: w.cited_by_count ?? '',\n      is_oa: w.open_access ? !!w.open_access.is_oa : false,\n      oa_url: (w.open_access && w.open_access.oa_url) || '',\n      pdf_url: loc.pdf_url || (w.best_oa_location && w.best_oa_location.pdf_url) || '',\n      landing_page_url: landing,\n      openalex_abstract: abstractFrom(w.abstract_inverted_index),\n      topic: (w.primary_topic && w.primary_topic.display_name) || '',\n      field: (w.primary_topic && w.primary_topic.field && w.primary_topic.field.display_name) || '',\n      pmid: ((w.ids && w.ids.pmid) || '').replace(/\\D/g, ''),\n      arxiv_id: arxiv,\n      found_by: [sid],\n      search_rank: entry.rank,\n    };\n    seen.set(key, paper);\n    if (doi) seen.set('doi:' + doi, paper);\n    papers.push(paper);\n  }\n}\n\nif (!papers.length) throw new Error('OpenAlex found no papers for these search strings. Go back to Stage 0 and broaden the search.');\n\nconst kept = papers.slice(0, max);\nconst prisma = {\n  identified,\n  duplicates_removed: duplicates,\n  retracted_removed_openalex: retracted,\n  beyond_size_limit: papers.length - kept.length,\n  sent_to_crossref: kept.length,\n};\n\nreturn kept.map((p, i) => ({ json: { ...p, found_by: p.found_by.join('; '), ...(i === 0 ? { _prisma: prisma } : {}) } }));\n"
+      },
+      "id": "b3753ee2-0e25-490b-83b3-d4300049197d",
+      "name": "Collect papers (OpenAlex)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.doi_clean ? 'https://api.crossref.org/works/' + $json.doi_clean.split('/').map(encodeURIComponent).join('/') : 'https://api.crossref.org/works?rows=0' }}",
+        "authentication": "none",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 4,
+              "batchInterval": 1000
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 20000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "mailto",
+              "value": "={{ $('Settings').first().json.settings.contact_email }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ 'KFU-LitReviewPipeline/1.0 (mailto:' + $('Settings').first().json.settings.contact_email + ')' }}"
+            }
+          ]
+        }
+      },
+      "id": "3e0de18d-68ed-41b1-ad73-debf8891af73",
+      "name": "Crossref: look up DOI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1500,
+        400
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage 2 result: read each Crossref answer, confirm the DOI and flag retractions.\nconst papers = $('Collect papers (OpenAlex)').all();\nconst responses = $input.all();\nconst RETRACTION_TITLE = /^\\s*(retraction|retracted|withdrawn|withdrawal|notice of retraction)\\b/i;\nconst dateFrom = d => {\n  const p = d && d['date-parts'] && d['date-parts'][0];\n  return p && p[0] ? p.map(n => String(n).padStart(2, '0')).join('-') : '';\n};\n\nreturn papers.map((p, i) => {\n  const paper = { ...p.json };\n  const r = (responses[i] && responses[i].json) || {};\n  const status = r.statusCode;\n  const msg = paper.doi_clean && status === 200 && r.body && typeof r.body === 'object' ? r.body.message : null;\n\n  paper.crossref_found = !!msg;\n  paper.crossref_status = !paper.doi_clean ? 'no_doi' : (status ? String(status) : 'error');\n  paper.crossref_title = (msg && msg.title && msg.title[0]) || '';\n  paper.crossref_journal = (msg && msg['container-title'] && msg['container-title'][0]) || '';\n  paper.crossref_publisher = (msg && msg.publisher) || '';\n  paper.crossref_type = (msg && msg.type) || '';\n  paper.crossref_published = msg ? dateFrom(msg.issued || msg.published) : '';\n  paper.crossref_citations = msg ? (msg['is-referenced-by-count'] ?? '') : '';\n  paper.crossref_funders = msg ? [...new Set((msg.funder || []).map(f => f.name).filter(Boolean))].join('; ') : '';\n  paper.crossref_license = (msg && msg.license && msg.license[0] && msg.license[0].URL) || '';\n  paper.crossref_abstract = msg && msg.abstract ? String(msg.abstract).replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim() : '';\n\n  // Retraction checks: notices that update this paper, or this record being a notice itself\n  const reasons = [];\n  for (const field of ['updated-by', 'update-to']) {\n    for (const u of (msg && msg[field]) || []) {\n      const t = String(u.type || '').toLowerCase();\n      if (t === 'retraction' || t === 'withdrawal') reasons.push(`${field}: ${t}${u.source ? ' (' + u.source + ')' : ''}`);\n    }\n  }\n  if (RETRACTION_TITLE.test(paper.crossref_title)) reasons.push('title marks a retraction notice');\n  paper.retracted = reasons.length > 0;\n  paper.retraction_reason = reasons.join('; ');\n  return { json: paper };\n});\n"
+      },
+      "id": "bf22b769-3102-4b87-8079-0d300f45de5d",
+      "name": "Crossref check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1720,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "40be9f6f-b45c-4cbd-8ceb-b823b7b4522b",
+              "leftValue": "={{ $json.retracted }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4ebe5091-1747-4328-b80f-cc64d2f208fb",
+      "name": "Remove retracted",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1940,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage 3 plan: build Semantic Scholar IDs and group them into batches of up to 500.\nconst papers = $input.all();\nconst idFor = p => p.doi_clean ? 'DOI:' + p.doi_clean\n  : p.pmid ? 'PMID:' + p.pmid\n  : p.arxiv_id ? 'ARXIV:' + p.arxiv_id\n  : '';\n\nconst chunks = [];\nlet current = { ids: [], rows: [] };\npapers.forEach((item, row) => {\n  const id = idFor(item.json);\n  if (!id) return;\n  current.ids.push(id);\n  current.rows.push(row);\n  if (current.ids.length === 500) { chunks.push(current); current = { ids: [], rows: [] }; }\n});\nif (current.ids.length || !chunks.length) chunks.push(current);\nreturn chunks.map(c => ({ json: c }));\n"
+      },
+      "id": "763aafa4-3375-46bf-b57e-600c5e780906",
+      "name": "Plan Semantic Scholar batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch",
+        "authentication": "none",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          },
+          "timeout": 60000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "fields",
+              "value": "={{ 'paperId,externalIds,url,title,abstract,venue,year,citationCount,influentialCitationCount,isOpenAccess,openAccessPdf,fieldsOfStudy,publicationTypes,tldr' + ($('Settings').first().json.settings.include_embeddings ? ',embedding.specter_v2' : '') }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ids: $json.ids }) }}"
+      },
+      "id": "e317cbf4-bd7d-4718-867c-0b16f0e4f99f",
+      "name": "Semantic Scholar: batch lookup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2460,
+        400
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage 3 result: add Semantic Scholar summaries, PDF links and influence counts.\nconst papers = $('Remove retracted').all();\nconst chunks = $('Plan Semantic Scholar batch').all();\nconst responses = $input.all();\n\nconst byRow = {};\nchunks.forEach((c, ci) => {\n  const r = (responses[ci] && responses[ci].json) || {};\n  const body = Array.isArray(r.body) ? r.body : Array.isArray(r) ? r : null;\n  c.json.rows.forEach((row, k) => { byRow[row] = body ? { s: body[k] || null } : { error: true }; });\n});\n\nreturn papers.map((p, row) => {\n  const paper = { ...p.json };\n  const hit = byRow[row];\n  const s = hit && hit.s;\n  paper.s2_status = !hit ? 'no_id' : hit.error ? 'error' : s ? 'found' : 'not_found';\n  paper.s2_title = (s && s.title) || '';\n  paper.s2_tldr = (s && s.tldr && s.tldr.text) || '';\n  paper.s2_citations = s ? (s.citationCount ?? '') : '';\n  paper.s2_influential_citations = s ? (s.influentialCitationCount ?? '') : '';\n  paper.s2_pdf_url = (s && s.openAccessPdf && s.openAccessPdf.url) || '';\n  paper.s2_url = (s && s.url) || '';\n  paper.s2_fields = s ? (s.fieldsOfStudy || []).join('; ') : '';\n  const s2Abstract = (s && s.abstract) || '';\n  if (s && s.embedding && s.embedding.vector) paper.s2_embedding = s.embedding.vector;\n\n  // Best available abstract and PDF across the three sources\n  const sources = [['OpenAlex', paper.openalex_abstract], ['Semantic Scholar', s2Abstract], ['Crossref', paper.crossref_abstract]];\n  const best = sources.find(([, text]) => text && text.trim());\n  paper.best_abstract = best ? best[1].trim() : '';\n  paper.abstract_source = best ? best[0] : '';\n  paper.best_pdf_url = paper.pdf_url || paper.s2_pdf_url || paper.oa_url || '';\n  return { json: paper };\n});\n"
+      },
+      "id": "66090c56-37c8-4da8-b379-adb964dcf5fc",
+      "name": "Add Semantic Scholar data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2680,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e29be580-e4e3-45ea-80d6-36e6ffc9ae6d",
+              "leftValue": "={{ $json.best_abstract }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "604ba298-72da-4e5a-bbf8-61ede7546bfa",
+      "name": "Has abstract?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2960,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage 4 plan: write one grounded screening prompt per paper that has an abstract.\nconst { request, settings } = $('Read request.json').first().json;\n\nconst SYSTEM = [\n  'You screen research papers for a literature review.',\n  'Use ONLY the paper text given below (title, abstract, year, type, venue).',\n  'Do not use outside knowledge about the paper, its authors or its results.',\n  'If a criterion is not clearly supported by the abstract, treat it as not met.',\n  'Reply with one JSON object and nothing else.',\n].join(' ');\n\nconst criteria = request.inclusion_criteria.map(c => `${c.id}: ${c.text}`).join('\\n');\nconst exclusions = request.exclusion_criteria.length ? request.exclusion_criteria.map(c => `${c.id}: ${c.text}`).join('\\n') : 'None';\nconst questions = request.research_questions.map((q, i) => `${i + 1}. ${q}`).join('\\n');\n\nconst INSTRUCTIONS = `Return a JSON object with exactly these keys:\n\"relevance_score\": integer 0 to 3 (3 = directly answers the research questions and meets all inclusion criteria; 2 = partly relevant; 1 = tangential; 0 = irrelevant)\n\"decision\": \"include\", \"maybe\" or \"exclude\"\n\"criteria_met\": array of inclusion criterion IDs clearly met, for example [\"IC1\",\"IC3\"]\n\"exclusion_triggered\": array of exclusion criterion IDs that apply, or []\n\"reason\": one sentence of at most 30 words, based only on the abstract\n\"evidence_phrase\": an exact quote of 5 to 20 consecutive words copied from the abstract that supports the decision\n\"confidence\": \"high\", \"medium\" or \"low\"`;\n\nreturn $input.all().map(item => {\n  const p = item.json;\n  const user = `RESEARCH TITLE: ${request.title}\n\nRESEARCH QUESTIONS:\n${questions}\n\nINCLUSION CRITERIA:\n${criteria}\n\nEXCLUSION CRITERIA:\n${exclusions}\n\nPAPER\nTitle: ${p.title}\nYear: ${p.year}\nType: ${p.type}\nVenue: ${p.venue}\nAbstract: ${p.best_abstract}\n\n${INSTRUCTIONS}`;\n\n  const llm_body = settings.llm_provider === 'openai'\n    ? { model: settings.llm_model, max_completion_tokens: settings.llm_max_tokens, response_format: { type: 'json_object' },\n        messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }] }\n    : { model: settings.llm_model, max_tokens: settings.llm_max_tokens, system: SYSTEM,\n        messages: [{ role: 'user', content: user }] };\n\n  return { json: { llm_url: settings.llm_provider === 'openai' ? 'https://api.openai.com/v1/chat/completions' : 'https://api.anthropic.com/v1/messages', llm_body } };\n});\n"
+      },
+      "id": "cbfc9cd3-dfc3-4c36-ac5a-718c98132a45",
+      "name": "Build AI prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.llm_url }}",
+        "authentication": "predefinedCredentialType",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 2,
+              "batchInterval": 1000
+            }
+          },
+          "timeout": 60000
+        },
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.llm_body) }}"
+      },
+      "id": "350b1ebe-83be-4b53-8e4c-0ed4e0656812",
+      "name": "AI screens each paper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3400,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage 4 result: read the AI answers, then CHECK them with plain code (no AI).\nconst { request } = $('Read request.json').first().json;\nconst screened = $('Has abstract?').all(0);\nconst answers = $input.all();\nlet noAbstract = [];\ntry { noAbstract = $('Has abstract?').all(1); } catch (e) { noAbstract = []; }\nconst total = $('Add Semantic Scholar data').all().length;\n\n// 1. Row-count lock: nothing lost, nothing invented\nif (screened.length !== answers.length) throw new Error(`Row-count check failed: ${screened.length} papers sent to the AI but ${answers.length} answers came back.`);\nif (screened.length + noAbstract.length !== total) throw new Error(`Row-count check failed: ${total} papers in, ${screened.length + noAbstract.length} out.`);\n\nconst norm = s => String(s || '').toLowerCase()\n  .replace(/[‘’‛′]/g, \"'\").replace(/[“”″]/g, '\"')\n  .replace(/[‐-―−]/g, '-').replace(/\\s+/g, ' ').trim();\nconst tokens = s => new Set(norm(s).replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').split(' ').filter(t => t.length > 2));\nconst overlap = (a, b) => {\n  const A = tokens(a), B = tokens(b);\n  if (!A.size || !B.size) return 1;\n  let n = 0; for (const t of A) if (B.has(t)) n++;\n  return n / Math.min(A.size, B.size);\n};\n// Claude may send a 'thinking' block first; the answer is in the 'text' block(s)\nconst textOf = r => {\n  if (Array.isArray(r.content)) {\n    const t = r.content.filter(b => b && b.type === 'text' && b.text).map(b => b.text).join('\\n');\n    if (t) return t;\n  }\n  return (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content) || '';\n};\nconst cutOff = r => r && (r.stop_reason === 'max_tokens' || (r.choices && r.choices[0] && r.choices[0].finish_reason === 'length'));\nconst parse = text => {\n  const t = String(text).replace(/```(json)?/gi, '');\n  const a = t.indexOf('{'), b = t.lastIndexOf('}');\n  if (a < 0 || b <= a) return null;\n  try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; }\n};\nconst errorOf = r => {\n  if (!r || !r.error) return '';\n  const e = r.error;\n  if (typeof e === 'string') return e;\n  return [e.message, e.description].filter(Boolean).join(' | ') || JSON.stringify(e);\n};\nconst titleCheck = p => (p.crossref_title && overlap(p.title, p.crossref_title) < 0.5)\n  || (p.s2_title && overlap(p.title, p.s2_title) < 0.5);\n\n// If the AI failed on every paper, stop with the real reason instead of a sheet full of flags\nconst failures = answers.map(r => errorOf(r.json));\nif (answers.length && failures.every(Boolean)) {\n  throw new Error('Every AI request failed. First error: ' + String(failures[0]).slice(0, 300) +\n    ' Check the AI credential, the model name in Settings, and the API credit balance.');\n}\n\nconst rows = [];\nscreened.forEach((item, i) => {\n  const p = { ...item.json };\n  const a = parse(textOf(answers[i].json || {}));\n  const flags = [];\n  if (!a) {\n    const err = failures[i];\n    p.ai_decision = ''; p.ai_score = ''; p.ai_evidence = '';\n    p.ai_reason = err ? 'AI request failed: ' + String(err).slice(0, 200)\n      : cutOff(answers[i].json) ? 'AI answer was cut off: raise llm_max_tokens in Settings'\n      : 'AI answer could not be read';\n    p.ai_criteria_met = ''; p.ai_confidence = ''; p.evidence_verified = '';\n    flags.push(err ? 'Verify (AI request failed)' : 'Verify (AI answer unreadable)');\n  } else {\n    const score = Number.isInteger(Number(a.relevance_score)) ? Math.max(0, Math.min(3, Number(a.relevance_score))) : '';\n    const decision = ['include', 'maybe', 'exclude'].includes(String(a.decision).toLowerCase()) ? String(a.decision).toLowerCase() : '';\n    p.ai_score = score;\n    p.ai_decision = decision;\n    p.ai_reason = String(a.reason || '');\n    p.ai_evidence = String(a.evidence_phrase || '');\n    p.ai_criteria_met = (Array.isArray(a.criteria_met) ? a.criteria_met : []).join('; ');\n    p.ai_exclusions = (Array.isArray(a.exclusion_triggered) ? a.exclusion_triggered : []).join('; ');\n    p.ai_confidence = String(a.confidence || '');\n\n    // 2. Evidence check: the quote must really be in the abstract\n    if (!p.ai_evidence || norm(p.ai_evidence) === 'none') { p.evidence_verified = 'NO: check'; flags.push('Verify (no evidence quote)'); }\n    else if (norm(p.best_abstract).includes(norm(p.ai_evidence))) p.evidence_verified = 'yes';\n    else { p.evidence_verified = 'NO: check'; flags.push('Verify (unverified evidence)'); }\n\n    // 3. Score and decision must agree\n    if (score === '' || !decision) flags.push('Verify (AI answer incomplete)');\n    else if ((score === 0 && decision === 'include') || (score === 3 && decision === 'exclude')) flags.push('Verify (score/decision mismatch)');\n  }\n  // 4. The three databases must describe the same paper\n  p.metadata_mismatch = titleCheck(p);\n  if (p.metadata_mismatch) flags.push('Verify (metadata mismatch)');\n  p.screening_status = a ? 'screened' : 'ai_error';\n  p.human_review_status = flags.length ? flags.join('; ') : 'Pending';\n  rows.push(p);\n});\n\nnoAbstract.forEach(item => {\n  const p = { ...item.json };\n  Object.assign(p, { ai_decision: '', ai_score: '', ai_reason: '', ai_evidence: 'NONE', ai_criteria_met: '', ai_exclusions: '', ai_confidence: '',\n    evidence_verified: '', screening_status: 'not_screened_no_abstract', metadata_mismatch: titleCheck(p),\n    human_review_status: 'Needs human screening (no abstract)' });\n  rows.push(p);\n});\n\n// Sort: clean rows by score, then papers without abstract, then flagged rows\nconst group = p => p.human_review_status === 'Pending' ? 0 : p.screening_status === 'not_screened_no_abstract' ? 1 : 2;\nconst dorder = { include: 0, maybe: 1, exclude: 2, '': 3 };\nrows.sort((a, b) => group(a) - group(b) || (Number(b.ai_score) || 0) - (Number(a.ai_score) || 0) || dorder[a.ai_decision] - dorder[b.ai_decision]);\n\n// Columns for the review sheet, labelled by the tool that produced them\nreturn rows.map((p, i) => ({ json: {\n  '#': i + 1,\n  'Review status': p.human_review_status,\n  'AI: Decision': p.ai_decision,\n  'AI: Score (0-3)': p.ai_score,\n  'AI: Reason': p.ai_reason,\n  'AI: Evidence quote': p.ai_evidence,\n  'Check: Quote found in abstract': p.evidence_verified,\n  'AI: Criteria met': p.ai_criteria_met,\n  'AI: Confidence': p.ai_confidence,\n  'You: Final decision': '',\n  'You: Notes': '',\n  'OpenAlex: Title': p.title,\n  'OpenAlex: Year': p.year,\n  'OpenAlex: Venue': p.venue,\n  'OpenAlex: Authors': p.authors,\n  'OpenAlex: Countries': p.countries,\n  'OpenAlex: Citations': p.cited_by_count,\n  'OpenAlex: Found by search': p.found_by,\n  'Crossref: DOI verified': p.crossref_found ? 'yes' : p.crossref_status === 'no_doi' ? 'no DOI' : 'no',\n  'Crossref: Publisher': p.crossref_publisher,\n  'Crossref: Funders': p.crossref_funders,\n  'Semantic Scholar: TLDR': p.s2_tldr,\n  'Semantic Scholar: Influential citations': p.s2_influential_citations,\n  'Abstract': p.best_abstract,\n  'Abstract source': p.abstract_source,\n  'DOI link': p.doi_url,\n  'PDF link': p.best_pdf_url,\n  'Request ID': request.request_id,\n} }));\n"
+      },
+      "id": "1ca8edbb-40b8-4b13-800d-c317494a1627",
+      "name": "Check AI answers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3620,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// PRISMA-style counts for the whole run (shown on the canvas and saved with the results).\nconst rows = $input.all().map(i => i.json);\nconst s1 = $('Collect papers (OpenAlex)').first().json._prisma;\nconst checked = $('Crossref check').all();\nconst retractedCrossref = checked.filter(i => i.json.retracted).length;\nconst count = f => rows.filter(f).length;\n\nreturn [{ json: {\n  request_id: $('Read request.json').first().json.request.request_id,\n  '1. Records identified (OpenAlex)': s1.identified,\n  '2. Duplicates removed': s1.duplicates_removed,\n  '3. Retracted removed (OpenAlex)': s1.retracted_removed_openalex,\n  '4. Beyond size limit (not screened)': s1.beyond_size_limit,\n  '5. Retracted removed (Crossref)': retractedCrossref,\n  '6. Records screened': rows.length,\n  '7. Screened by AI': count(r => r['Review status'] !== 'Needs human screening (no abstract)'),\n  '8. No abstract, needs human screening': count(r => r['Review status'] === 'Needs human screening (no abstract)'),\n  '9. AI include': count(r => r['AI: Decision'] === 'include'),\n  '10. AI maybe': count(r => r['AI: Decision'] === 'maybe'),\n  '11. AI exclude': count(r => r['AI: Decision'] === 'exclude'),\n  '12. Flagged for verification': count(r => String(r['Review status']).startsWith('Verify')),\n} }];\n"
+      },
+      "id": "4a004064-82d5-4039-b57d-78d014b20526",
+      "name": "PRISMA counts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3900,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build a formatted Excel file (colours by source tool, frozen header, PRISMA sheet).\n// Plain JavaScript, no extra libraries: an .xlsx file is a zip of XML parts.\nconst rows = $('Check AI answers').all().map(i => i.json);\nconst prisma = $input.first().json;\nconst { request } = $('Read request.json').first().json;\n\n// ---------- Colours (match the coloured zones on the n8n canvas) ----------\nconst GROUPS = [\n  { test: h => h.startsWith('OpenAlex:'), fill: '1F4E9E' },          // blue\n  { test: h => h.startsWith('Crossref:'), fill: '1E6B3A' },          // green\n  { test: h => h.startsWith('Semantic Scholar:'), fill: '9A5B13' },  // orange\n  { test: h => h.startsWith('AI:') || h.startsWith('Check:') || h === 'Review status', fill: '5B2C83' }, // purple\n  { test: h => h.startsWith('You:'), fill: '7F7F7F' },               // grey: your columns\n];\nconst headerFill = h => (GROUPS.find(g => g.test(h)) || { fill: '3A3A3A' }).fill;\n\n// ---------- Styles ----------\nconst fills = ['none', 'gray125']; // the two fills Excel requires first\nconst fillId = rgb => { const k = 'solid:' + rgb; let i = fills.indexOf(k); if (i < 0) { fills.push(k); i = fills.length - 1; } return i; };\nconst fonts = [{ bold: false, color: '000000' }];\nconst fontId = (bold, color, underline) => {\n  const k = JSON.stringify({ bold: !!bold, color, underline: !!underline });\n  let i = fonts.findIndex(f => JSON.stringify({ bold: !!f.bold, color: f.color, underline: !!f.underline }) === k);\n  if (i < 0) { fonts.push({ bold: !!bold, color, underline: !!underline }); i = fonts.length - 1; }\n  return i;\n};\nconst xfs = [{ font: 0, fill: 0, wrap: false, h: 'general' }];\nconst style = ({ fill = null, bold = false, color = '000000', underline = false, wrap = true, h = 'left' } = {}) => {\n  const x = { font: fontId(bold, color, underline), fill: fill ? fillId(fill) : 0, wrap, h };\n  const k = JSON.stringify(x);\n  let i = xfs.findIndex(s => JSON.stringify(s) === k);\n  if (i < 0) { xfs.push(x); i = xfs.length - 1; }\n  return i;\n};\n\nconst S = {\n  text: style(),\n  number: style({ h: 'center' }),\n  link: style({ color: '0563C1', underline: true, h: 'center' }),\n  you: style({ fill: 'FFF9E5' }),\n  include: style({ fill: 'C6EFCE', color: '006100', bold: true, h: 'center' }),\n  maybe: style({ fill: 'FFEB9C', color: '9C5700', bold: true, h: 'center' }),\n  exclude: style({ fill: 'EDEDED', color: '595959', h: 'center' }),\n  verify: style({ fill: 'FFC7CE', color: '9C0006', bold: true }),\n  human: style({ fill: 'FFE699', color: '7F6000', bold: true }),\n  pending: style({ color: '375623' }),\n  checkYes: style({ fill: 'C6EFCE', color: '006100', h: 'center' }),\n  checkNo: style({ fill: 'FFC7CE', color: '9C0006', bold: true, h: 'center' }),\n  title: style({ bold: true, wrap: false }),\n  plain: style({ wrap: false }),\n};\nconst headerStyle = h => style({ fill: headerFill(h), bold: true, color: 'FFFFFF', h: 'center' });\n\n// ---------- Helpers ----------\nconst esc = v => String(v)\n  .replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F￾￿]/g, '')\n  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;')\n  .slice(0, 32000);\nconst col = n => { let s = ''; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };\nconst cell = (ref, value, s) => {\n  if (value === null || value === undefined || value === '') return `<c r=\"${ref}\" s=\"${s}\"/>`;\n  if (typeof value === 'number' && isFinite(value)) return `<c r=\"${ref}\" s=\"${s}\"><v>${value}</v></c>`;\n  return `<c r=\"${ref}\" s=\"${s}\" t=\"inlineStr\"><is><t xml:space=\"preserve\">${esc(value)}</t></is></c>`;\n};\nconst linkCell = (ref, url, label) => {\n  if (!url || !/^https?:\\/\\//.test(url)) return `<c r=\"${ref}\" s=\"${S.text}\"/>`;\n  const u = esc(String(url).replace(/\"/g, '\"\"')).slice(0, 2000);\n  return `<c r=\"${ref}\" s=\"${S.link}\" t=\"str\"><f>HYPERLINK(\"${u}\",\"${label}\")</f><v>${label}</v></c>`;\n};\n\n// ---------- Sheet 1: Review ----------\nconst headers = rows.length ? Object.keys(rows[0]) : [];\nconst WIDTH = { '#': 5, 'Review status': 24, 'AI: Decision': 11, 'AI: Score (0-3)': 9, 'AI: Reason': 46, 'AI: Evidence quote': 40,\n  'Check: Quote found in abstract': 13, 'AI: Criteria met': 12, 'AI: Confidence': 11, 'You: Final decision': 14, 'You: Notes': 30,\n  'OpenAlex: Title': 48, 'OpenAlex: Year': 9, 'OpenAlex: Venue': 28, 'OpenAlex: Authors': 30, 'OpenAlex: Countries': 12,\n  'OpenAlex: Citations': 11, 'OpenAlex: Found by search': 12, 'Crossref: DOI verified': 11, 'Crossref: Publisher': 20,\n  'Crossref: Funders': 26, 'Semantic Scholar: TLDR': 46, 'Semantic Scholar: Influential citations': 13, 'Abstract': 70,\n  'Abstract source': 14, 'DOI link': 10, 'PDF link': 10, 'Request ID': 34 };\nconst NUMERIC = new Set(['#', 'AI: Score (0-3)', 'OpenAlex: Year', 'OpenAlex: Citations', 'Semantic Scholar: Influential citations']);\n\nconst styleFor = (h, v) => {\n  if (h === 'AI: Decision') return S[v] || S.text;\n  if (h === 'Review status') return String(v).startsWith('Verify') ? S.verify : String(v).startsWith('Needs human') ? S.human : S.pending;\n  if (h === 'Check: Quote found in abstract') return v === 'yes' ? S.checkYes : v ? S.checkNo : S.text;\n  if (h.startsWith('You:')) return S.you;\n  if (NUMERIC.has(h)) return S.number;\n  return S.text;\n};\n\nlet sheet1 = '';\nsheet1 += `<row r=\"1\" ht=\"42\" customHeight=\"1\">` + headers.map((h, c) => cell(col(c) + '1', h, headerStyle(h))).join('') + `</row>`;\nrows.forEach((r, i) => {\n  const n = i + 2;\n  sheet1 += `<row r=\"${n}\" ht=\"80\" customHeight=\"1\">` + headers.map((h, c) => {\n    const ref = col(c) + n;\n    const v = r[h];\n    if (h === 'DOI link') return linkCell(ref, v, 'DOI');\n    if (h === 'PDF link') return linkCell(ref, v, 'PDF');\n    const num = NUMERIC.has(h) && v !== '' && v !== null && !isNaN(Number(v)) ? Number(v) : v;\n    return cell(ref, num, styleFor(h, v));\n  }).join('') + `</row>`;\n});\nconst lastCol = col(Math.max(headers.length - 1, 0));\nconst ws1 = `<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">\n<sheetPr><pageSetUpPr fitToPage=\"1\"/></sheetPr>\n<sheetViews><sheetView workbookViewId=\"0\" zoomScale=\"110\"><pane xSplit=\"3\" ySplit=\"1\" topLeftCell=\"D2\" activePane=\"bottomRight\" state=\"frozen\"/></sheetView></sheetViews>\n<sheetFormatPr defaultRowHeight=\"15\"/>\n<cols>${headers.map((h, c) => `<col min=\"${c + 1}\" max=\"${c + 1}\" width=\"${WIDTH[h] || 16}\" customWidth=\"1\"/>`).join('')}</cols>\n<sheetData>${sheet1}</sheetData>\n<autoFilter ref=\"A1:${lastCol}${rows.length + 1}\"/>\n<pageMargins left=\"0.3\" right=\"0.3\" top=\"0.4\" bottom=\"0.4\" header=\"0.2\" footer=\"0.2\"/>\n<pageSetup paperSize=\"9\" orientation=\"landscape\" fitToWidth=\"1\" fitToHeight=\"0\"/>\n</worksheet>`;\n\n// ---------- Sheet 2: PRISMA counts and colour key ----------\nconst p2 = [];\np2.push(['Literature review: PRISMA-style counts', '', 'title']);\np2.push(['Request', request.title, 'plain']);\np2.push(['Request ID', request.request_id, 'plain']);\np2.push(['', '', 'plain']);\np2.push(['Step', 'Count', 'header']);\nfor (const [k, v] of Object.entries(prisma)) if (k !== 'request_id') p2.push([k.replace(/^\\d+\\.\\s*/, ''), v, 'row']);\np2.push(['', '', 'plain']);\np2.push(['Colour key', '', 'header']);\nconst key = [['OpenAlex: found the paper', '1F4E9E'], ['Crossref: verified the DOI', '1E6B3A'], ['Semantic Scholar: summary and PDF', '9A5B13'],\n  ['AI decision and code check', '5B2C83'], ['Your columns: fill these in', '7F7F7F']];\nlet sheet2 = '';\np2.forEach((r, i) => {\n  const n = i + 1;\n  const [a, b, kind] = r;\n  const sa = kind === 'title' ? S.title : kind === 'header' ? style({ fill: '3A3A3A', bold: true, color: 'FFFFFF' }) : S.plain;\n  const sb = kind === 'header' ? style({ fill: '3A3A3A', bold: true, color: 'FFFFFF', h: 'center' }) : kind === 'row' ? S.number : S.plain;\n  sheet2 += `<row r=\"${n}\">${cell('A' + n, a, sa)}${cell('B' + n, b, sb)}</row>`;\n});\nkey.forEach(([label, rgb], j) => {\n  const n = p2.length + 1 + j;\n  sheet2 += `<row r=\"${n}\">${cell('A' + n, label, style({ fill: rgb, bold: true, color: 'FFFFFF', wrap: false }))}</row>`;\n});\nconst ws2 = `<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">\n<sheetViews><sheetView workbookViewId=\"0\" zoomScale=\"120\"/></sheetViews>\n<sheetFormatPr defaultRowHeight=\"18\"/>\n<cols><col min=\"1\" max=\"1\" width=\"44\" customWidth=\"1\"/><col min=\"2\" max=\"2\" width=\"60\" customWidth=\"1\"/></cols>\n<sheetData>${sheet2}</sheetData>\n</worksheet>`;\n\n// ---------- Workbook parts ----------\nconst stylesXml = `<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">\n<fonts count=\"${fonts.length}\">${fonts.map(f => `<font>${f.bold ? '<b/>' : ''}${f.underline ? '<u/>' : ''}<sz val=\"11\"/><color rgb=\"FF${f.color}\"/><name val=\"Calibri\"/></font>`).join('')}</fonts>\n<fills count=\"${fills.length}\">${fills.map(f => f.startsWith('solid:') ? `<fill><patternFill patternType=\"solid\"><fgColor rgb=\"FF${f.slice(6)}\"/><bgColor indexed=\"64\"/></patternFill></fill>` : `<fill><patternFill patternType=\"${f}\"/></fill>`).join('')}</fills>\n<borders count=\"2\"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style=\"thin\"><color rgb=\"FFD9D9D9\"/></left><right style=\"thin\"><color rgb=\"FFD9D9D9\"/></right><top style=\"thin\"><color rgb=\"FFD9D9D9\"/></top><bottom style=\"thin\"><color rgb=\"FFD9D9D9\"/></bottom><diagonal/></border></borders>\n<cellStyleXfs count=\"1\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/></cellStyleXfs>\n<cellXfs count=\"${xfs.length}\">${xfs.map((x, i) => i === 0 ? '<xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\"/>' :\n  `<xf numFmtId=\"0\" fontId=\"${x.font}\" fillId=\"${x.fill}\" borderId=\"1\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"${x.h}\" vertical=\"top\"${x.wrap ? ' wrapText=\"1\"' : ''}/></xf>`).join('')}</cellXfs>\n<cellStyles count=\"1\"><cellStyle name=\"Normal\" xfId=\"0\" builtinId=\"0\"/></cellStyles>\n</styleSheet>`;\n\nconst files = {\n  '[Content_Types].xml': `<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/worksheets/sheet2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\"/></Types>`,\n  '_rels/.rels': `<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"xl/workbook.xml\"/></Relationships>`,\n  'xl/workbook.xml': `<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><bookViews><workbookView/></bookViews><sheets><sheet name=\"Review\" sheetId=\"1\" r:id=\"rId1\"/><sheet name=\"PRISMA\" sheetId=\"2\" r:id=\"rId2\"/></sheets><definedNames><definedName name=\"_xlnm._FilterDatabase\" localSheetId=\"0\" hidden=\"1\">Review!$A$1:$${lastCol}$${rows.length + 1}</definedName></definedNames><calcPr calcId=\"191029\" fullCalcOnLoad=\"1\"/></workbook>`,\n  'xl/_rels/workbook.xml.rels': `<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet2.xml\"/><Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/></Relationships>`,\n  'xl/styles.xml': stylesXml,\n  'xl/worksheets/sheet1.xml': ws1,\n  'xl/worksheets/sheet2.xml': ws2,\n};\n\n// ---------- Minimal zip writer (stored, no compression) ----------\nconst crcTable = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();\nconst crc32 = buf => { let c = 0xFFFFFFFF; for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };\nconst locals = [], centrals = [];\nlet offset = 0;\nfor (const [name, content] of Object.entries(files)) {\n  const data = Buffer.from(content, 'utf8');\n  const nameBuf = Buffer.from(name, 'utf8');\n  const crc = crc32(data);\n  const lh = Buffer.alloc(30);\n  lh.writeUInt32LE(0x04034b50, 0); lh.writeUInt16LE(20, 4); lh.writeUInt16LE(0x0800, 6); lh.writeUInt16LE(0, 8);\n  lh.writeUInt16LE(0, 10); lh.writeUInt16LE(0x21, 12); lh.writeUInt32LE(crc, 14);\n  lh.writeUInt32LE(data.length, 18); lh.writeUInt32LE(data.length, 22); lh.writeUInt16LE(nameBuf.length, 26); lh.writeUInt16LE(0, 28);\n  locals.push(lh, nameBuf, data);\n  const ch = Buffer.alloc(46);\n  ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt16LE(20, 4); ch.writeUInt16LE(20, 6); ch.writeUInt16LE(0x0800, 8); ch.writeUInt16LE(0, 10);\n  ch.writeUInt16LE(0, 12); ch.writeUInt16LE(0x21, 14); ch.writeUInt32LE(crc, 16); ch.writeUInt32LE(data.length, 20); ch.writeUInt32LE(data.length, 24);\n  ch.writeUInt16LE(nameBuf.length, 28); ch.writeUInt16LE(0, 30); ch.writeUInt16LE(0, 32); ch.writeUInt16LE(0, 34); ch.writeUInt16LE(0, 36);\n  ch.writeUInt32LE(0, 38); ch.writeUInt32LE(offset, 42);\n  centrals.push(ch, nameBuf);\n  offset += 30 + nameBuf.length + data.length;\n}\nconst central = Buffer.concat(centrals);\nconst end = Buffer.alloc(22);\nend.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(0, 4); end.writeUInt16LE(0, 6);\nend.writeUInt16LE(Object.keys(files).length, 8); end.writeUInt16LE(Object.keys(files).length, 10);\nend.writeUInt32LE(central.length, 12); end.writeUInt32LE(offset, 16); end.writeUInt16LE(0, 20);\nconst xlsx = Buffer.concat([...locals, central, end]);\n\nconst fileName = 'screening_' + request.request_id + '.xlsx';\nreturn [{\n  json: { fileName, rows: rows.length },\n  binary: { data: { data: xlsx.toString('base64'), mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', fileName, fileExtension: 'xlsx' } },\n}];\n"
+      },
+      "id": "dd0ec99d-cc1b-4e12-9349-3959dcab5a1b",
+      "name": "Excel file (formatted)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4120,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "returnBinary",
+        "completionTitle": "Your screening table is ready",
+        "completionMessage": "Start with the rows marked Verify. The final decision is yours.",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "3c80ad4c-83a2-4550-8991-19f5b9d45ac6",
+      "name": "Download results",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        4340,
+        300
+      ],
+      "webhookId": "6d5056c4-7826-4b18-b20c-87f01a7e6e59"
+    }
+  ],
+  "connections": {
+    "Upload request": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read request.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read request.json": {
+      "main": [
+        [
+          {
+            "node": "Plan OpenAlex searches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan OpenAlex searches": {
+      "main": [
+        [
+          {
+            "node": "OpenAlex: search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAlex: search": {
+      "main": [
+        [
+          {
+            "node": "Collect papers (OpenAlex)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect papers (OpenAlex)": {
+      "main": [
+        [
+          {
+            "node": "Crossref: look up DOI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crossref: look up DOI": {
+      "main": [
+        [
+          {
+            "node": "Crossref check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crossref check": {
+      "main": [
+        [
+          {
+            "node": "Remove retracted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove retracted": {
+      "main": [
+        [
+          {
+            "node": "Plan Semantic Scholar batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan Semantic Scholar batch": {
+      "main": [
+        [
+          {
+            "node": "Semantic Scholar: batch lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Semantic Scholar: batch lookup": {
+      "main": [
+        [
+          {
+            "node": "Add Semantic Scholar data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Semantic Scholar data": {
+      "main": [
+        [
+          {
+            "node": "Has abstract?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build AI prompt": {
+      "main": [
+        [
+          {
+            "node": "AI screens each paper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI screens each paper": {
+      "main": [
+        [
+          {
+            "node": "Check AI answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check AI answers": {
+      "main": [
+        [
+          {
+            "node": "PRISMA counts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PRISMA counts": {
+      "main": [
+        [
+          {
+            "node": "Excel file (formatted)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Excel file (formatted)": {
+      "main": [
+        [
+          {
+            "node": "Download results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has abstract?": {
+      "main": [
+        [
+          {
+            "node": "Build AI prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

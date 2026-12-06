@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>مواد ورشة أدوات الذكاء الاصطناعي في البحث العلمي · د. فواز العرفج</title>
+  <meta name="description" content="الأوامر وملفات سير العمل لورشة «أدوات الذكاء الاصطناعي في دعم البحث العلمي والنشر الأكاديمي»، معسكر الذكاء الاصطناعي، جامعة الملك فيصل، 7 ديسمبر 2026.">
+  <link rel="canonical" href="https://arfajf.sa/ai-research/">
+  <meta property="og:title" content="مواد ورشة أدوات الذكاء الاصطناعي في البحث العلمي">
+  <meta property="og:description" content="الأوامر، ومساعد إعداد الطلب، وسير عمل n8n لفرز الأدبيات.">
+  <meta property="og:url" content="https://arfajf.sa/ai-research/">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:light;--paper:#fafbf8;--ink:#153541;--teal:#205f59;--muted:#465c61;--line:#ccd7d1;--soft:#eef1ea;--gold:#9b5b11;
+      --ar:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+      --latin:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      --display:"Hedvig Letters Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1.04rem/1.85 var(--ar);-webkit-font-smoothing:antialiased}
+    h1,h2,h3,p,figure,ol,ul{margin:0}
+    a{color:var(--teal);text-underline-offset:.28em;text-decoration-thickness:1px}
+    a:hover{text-decoration-thickness:2px}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    bdi[dir="ltr"],.ltr{font-family:var(--latin)}
+    .wrap{width:min(88%,980px);margin-inline:auto}
+
+    .mast{border-bottom:1px solid var(--line)}
+    .mast-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:1rem}
+    .wordmark{font:600 1.42rem/1 var(--display);letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+    .mast nav{display:flex;gap:1.3rem;font-size:.95rem}
+    .mast nav a{color:var(--muted);text-decoration:none;padding:.5rem 0}
+    .mast nav a:hover{color:var(--ink)}
+
+    .hero{padding-block:clamp(2.2rem,6vw,4.4rem) clamp(1.8rem,4vw,2.8rem)}
+    .eyebrow{display:flex;align-items:center;gap:.75rem;color:var(--teal);font-weight:600;font-size:.93rem}
+    .rule{height:2px;width:2rem;background:var(--teal);flex:none}
+    .hero h1{font-weight:700;font-size:clamp(1.9rem,4.4vw,3.05rem);line-height:1.38;margin:1rem 0 .7rem;max-width:22ch;text-wrap:balance}
+    .lede{font-size:clamp(1.08rem,1.9vw,1.3rem);color:var(--muted);max-width:40rem}
+    .meta{display:flex;flex-wrap:wrap;gap:.45rem .9rem;align-items:center;margin-top:1.1rem;font-size:.94rem;color:var(--muted)}
+    .divider{width:1px;height:.95rem;background:#a1b2aa}
+    .motto{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+    .motto span{border:1px solid var(--line);background:#fff;padding:.25rem .85rem;border-radius:99px;font-size:.93rem;font-weight:500}
+    .motto span:nth-child(1){color:var(--teal)}
+    .motto span:nth-child(2){color:var(--gold)}
+    .motto span:nth-child(3){color:#3a3299}
+
+    .kit{display:grid;grid-template-columns:1fr auto;gap:1.2rem 2rem;align-items:center;border:1px solid #c2cec6;background:var(--soft);padding:1.4rem 1.6rem;margin-bottom:.6rem}
+    .kit h2{font-size:1.18rem;font-weight:600;margin-bottom:.25rem}
+    .kit p{color:var(--muted);font-size:.97rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.6rem 1.3rem;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;border-radius:3px;white-space:nowrap}
+    .btn:hover{background:var(--teal)}
+    .btn small{font:400 .82rem var(--latin);opacity:.8}
+
+    .toc{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;padding-block:1rem 0;font-size:.95rem}
+    .toc a{text-decoration:none;color:var(--muted)}
+    .toc a:hover{color:var(--teal)}
+
+    section{border-top:1px solid #a8bcb2;padding-block:2.4rem 2.6rem;scroll-margin-top:1rem}
+    .sec-head{margin-bottom:1.5rem;max-width:44rem}
+    .sec-num{font:500 .9rem var(--latin);color:var(--teal);letter-spacing:.06em}
+    section h2{font-size:clamp(1.4rem,2.6vw,1.8rem);font-weight:700;line-height:1.45;margin:.2rem 0 .45rem}
+    .sec-head p{color:var(--muted)}
+
+    .prompts{display:grid;gap:1.1rem}
+    .prompt{border:1px solid var(--line);background:#fff;padding:1.15rem 1.3rem 1.2rem}
+    .prompt-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.7rem}
+    .stage{font-size:.86rem;font-weight:600;color:var(--teal)}
+    .prompt h3{font-size:1.1rem;font-weight:600;line-height:1.5}
+    .copy{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.35rem .95rem;border:1px solid #b8c8c0;background:var(--paper);color:var(--ink);font:500 .9rem var(--ar);border-radius:3px;cursor:pointer}
+    .copy:hover{border-color:var(--teal);color:var(--teal)}
+    .copy.done{background:var(--teal);border-color:var(--teal);color:#fff}
+    .copy svg{width:1rem;height:1rem}
+    pre.text{margin:0;white-space:pre-wrap;word-wrap:break-word;background:var(--soft);border-inline-start:3px solid var(--teal);padding:.9rem 1.1rem;font:1rem/1.9 var(--ar);color:var(--ink)}
+    pre.text[dir="ltr"]{font:.95rem/1.75 var(--latin);border-inline-start:0;border-inline-end:3px solid var(--teal)}
+    .note{margin-top:.7rem;font-size:.95rem;color:var(--muted)}
+    .note strong{color:var(--ink);font-weight:600}
+    .callout{margin-top:1.1rem;border-inline-start:3px solid var(--gold);padding:.4rem 1rem;color:var(--muted);font-size:.97rem}
+    .callout strong{color:var(--ink)}
+
+    .steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:.85rem;max-width:46rem}
+    .steps li{counter-increment:s;position:relative;padding-inline-start:2.7rem}
+    .steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:.1rem;width:1.85rem;height:1.85rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 .9rem/1 var(--latin)}
+    .steps strong{font-weight:600}
+    .steps bdi{white-space:nowrap}
+    .steps .sub{list-style:none;padding:0;margin-top:.3rem;display:grid;gap:.15rem}
+    .steps .sub li{padding-inline-start:1rem;position:relative;counter-increment:none}
+    .steps .sub li::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--teal);inset-inline-start:0;top:.8rem}
+
+    .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.8rem;margin-top:1.5rem}
+    .file{display:flex;flex-direction:column;gap:.2rem;border:1px solid var(--line);background:#fff;padding:.95rem 1.1rem;text-decoration:none;color:var(--ink);transition:border-color .15s}
+    .file:hover{border-color:var(--teal)}
+    .file .name{font:600 .93rem/1.4 var(--latin);color:var(--teal);direction:ltr;text-align:right;word-break:break-all}
+    .file .desc{font-size:.94rem;color:var(--muted);line-height:1.65}
+    .file .dl{margin-top:.35rem;font-size:.86rem;font-weight:600;color:var(--ink)}
+
+    .costs{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.8rem;margin-top:1.6rem}
+    .cost{border-top:2px solid var(--teal);padding-top:.6rem}
+    .cost .tool{font:600 1rem var(--latin)}
+    .cost .price{font-size:.88rem;font-weight:600;color:var(--gold)}
+    .cost p{font-size:.93rem;color:var(--muted);line-height:1.7;margin-top:.15rem}
+
+    .flow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.2rem 0 1.4rem;font-size:.92rem}
+    .flow span{background:#fff;border:1px solid var(--line);padding:.2rem .7rem;border-radius:3px}
+    .flow i{font-style:normal;color:#8aa098}
+    .flow .h{border-color:#3a3299;color:#3a3299}
+
+    footer{border-top:1px solid #a8bcb2;padding-block:1.7rem 2.6rem;display:flex;flex-wrap:wrap;gap:1.2rem 4rem;font-size:.95rem}
+    footer h2{font-size:.88rem;font-weight:500;color:var(--muted);margin-bottom:.2rem}
+    footer a{font-weight:600}
+
+    .toast{position:fixed;inset-inline:0;bottom:1.4rem;margin-inline:auto;width:max-content;background:var(--ink);color:#fff;padding:.5rem 1.2rem;border-radius:3px;font-size:.93rem;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+    .toast.show{opacity:1;transform:none}
+
+    @media(max-width:640px){
+      .wrap{width:calc(100% - 2.2rem)}
+      .mast-inner{min-height:62px}
+      .meta{flex-direction:column;align-items:flex-start;gap:.1rem}
+      .meta .divider{display:none}
+      .mast nav{gap:.9rem;font-size:.9rem}
+      .kit{grid-template-columns:1fr;padding:1.15rem}
+      .btn{width:100%}
+      .prompt{padding:1rem}
+      .prompt-head{align-items:flex-start}
+      pre.text{padding:.8rem .85rem}
+    }
+    @media print{.copy,.toast,.mast nav,.btn{display:none}section{break-inside:avoid-page}}
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="/"><bdi dir="ltr">arfajf.sa</bdi></a>
+      <nav aria-label="أقسام الصفحة">
+        <a href="#prompts">الأوامر</a>
+        <a href="#request">مساعد الطلب</a>
+        <a href="#n8n">سير العمل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <p class="eyebrow"><span class="rule" aria-hidden="true"></span>مواد الورشة</p>
+      <h1>أدوات الذكاء الاصطناعي في دعم البحث العلمي والنشر الأكاديمي</h1>
+      <p class="lede">من الفكرة إلى النشر: أين تساعد الأداة، وأين يقرر الباحث. هنا الأوامر التي عرضناها، وملفات سير العمل لتشغيله بنفسك.</p>
+      <div class="meta">
+        <span>د. فواز خالد العرفج</span><span class="divider" aria-hidden="true"></span>
+        <span>معسكر الذكاء الاصطناعي، مبادرة أحسائي</span><span class="divider" aria-hidden="true"></span>
+        <span>جامعة الملك فيصل</span><span class="divider" aria-hidden="true"></span>
+        <span>الاثنين 7 ديسمبر 2026</span>
+      </div>
+      <div class="motto" aria-label="خلاصة الورشة">
+        <span>الأداة تقترح</span><span>المصدر يحكم</span><span>الباحث يقرر</span>
+      </div>
+    </div>
+
+    <div class="kit">
+      <div>
+        <h2>الحزمة كاملة في ملف واحد</h2>
+        <p>الأوامر، ومساعد إعداد الطلب، وسير عمل n8n مع دليل الإعداد، وأوامر المراحل الأربع.</p>
+      </div>
+      <a class="btn" href="files/AI-Research-Workshop-Kit.zip" download>تنزيل الحزمة <small>ZIP · 50 KB</small></a>
+    </div>
+    <nav class="toc" aria-label="المحتويات">
+      <a href="#prompts">1. أوامر جاهزة لكل مرحلة</a>
+      <a href="#request">2. مساعد إعداد الطلب</a>
+      <a href="#n8n">3. سير عمل فرز الأدبيات في n8n</a>
+      <a href="#agents">4. أوامر المراحل للوكلاء</a>
+    </nav>
+
+    <section id="prompts" aria-labelledby="h-prompts">
+      <div class="sec-head">
+        <p class="sec-num">01</p>
+        <h2 id="h-prompts">أوامر جاهزة لكل مرحلة من البحث</h2>
+        <p>انسخ الأمر، وعدّل ما بين القوسين ليناسب بحثك. كل أمر يحدد للنموذج حدوده: ماذا يفعل، وما الذي لا يفعله.</p>
+      </div>
+
+      <div class="prompts">
+        <article class="prompt">
+          <div class="prompt-head">
+            <div><p class="stage">السؤال والاكتشاف</p><h3>اجعل النموذج محاورًا ناقدًا لفكرتك، لا مصدرًا للمعلومة</h3></div>
+            <button class="copy" type="button" data-copy="p1">نسخ</button>
+          </div>
+          <pre class="text" id="p1">أنت محكّم ناقد في مجلة [مجال تخصصك]. هذا سؤالي البحثي: [...]. اقترح ثلاث صياغات أضيق. لكل صياغة: المتغيرات، والبيانات اللازمة، وما الذي قد يجعلها غير قابلة للإجابة. لا تذكر أي مراجع.</pre>
+          <p class="note"><strong>أنت تختار الصياغة:</strong> النموذج لا يعرف البيانات المتاحة لك ولا ما يهم مجالك. وعند بناء صيغة البحث اطلب منه المرادفات لا المراجع، وسجّل المصدر والتاريخ وصيغة البحث كاملة وعدد النتائج.</p>
+        </article>
+
+        <article class="prompt">
+          <div class="prompt-head">
+            <div><p class="stage">القراءة</p><h3>اجعل الإجابة من أوراقك المرفقة فقط</h3></div>
+            <button class="copy" type="button" data-copy="p2">نسخ</button>
+          </div>
+          <pre class="text" id="p2">أجب فقط من الأوراق المرفقة. اذكر الورقة والصفحة لكل معلومة. إن لم تجد الإجابة فيها فقل ذلك، ولا تستخدم معرفة خارجية.</pre>
+          <p class="note"><strong>كيف تستخدمه:</strong> ابحث في Scopus أو Web of Science بصيغة بحثك، ثم ارفع ملفات PDF إلى Gemini Notebook أو أداة محادثة، واسأل بهذا الأمر. الإجابة المستندة إلى المصادر قد تخطئ أيضًا، فافتح الاقتباس قبل أن تصدّقها.</p>
+        </article>
+
+        <article class="prompt">
+          <div class="prompt-head">
+            <div><p class="stage">التحليل</p><h3>اطلب الكود لا النتيجة، بشروط تجعل التحليل قابلًا للتكرار</h3></div>
+            <button class="copy" type="button" data-copy="p3">نسخ</button>
+          </div>
+          <pre class="text" id="p3" dir="ltr">Write the full analysis as one Python script that runs from start to finish.
+Do not drop, change, or fill in any data without asking me first. State every assumption as a code comment.
+Print the row count before and after every filter.
+Set a fixed random seed, and report the Python and library versions.
+Never modify the original file. Save all outputs to new files.</pre>
+          <p class="note"><strong>كيف تستخدمه:</strong> ضعه في بداية طلبك لأداة تحليل البيانات، بعد وصف بياناتك وسؤالك. اقرأ كل سطر يغيّر البيانات قبل أن تثق بالنتيجة، وكرّر التحليل، واذكر في المنهجية اسم النموذج وإصداره والأمر وعدد التشغيلات.</p>
+        </article>
+
+        <article class="prompt">
+          <div class="prompt-head">
+            <div><p class="stage">الكتابة</p><h3>حسّن اللغة دون أن تضيف ادعاءً</h3></div>
+            <button class="copy" type="button" data-copy="p4">نسخ</button>
+          </div>
+          <pre class="text" id="p4">حسّن اللغة والوضوح فقط. لا تضف معلومة أو رقمًا أو مرجعًا. أعد النص ثم قائمة بكل تغيير.</pre>
+          <p class="note"><strong>بعد التحرير:</strong> التحرير لا يصنع دليلًا. اسأل عن كل ادعاء في النص: هل يدعمه مصدر فتحته بنفسك؟ وأفصح عن استخدام الأداة كما تطلب مجلتك.</p>
+        </article>
+      </div>
+
+      <p class="callout"><strong>حين تكون محكّمًا:</strong> المخطوطة سرية. لا ترفعها، ولا تقرير التحكيم، إلى أداة ذكاء اصطناعي عامة.</p>
+    </section>
+
+    <section id="request" aria-labelledby="h-request">
+      <div class="sec-head">
+        <p class="sec-num">02</p>
+        <h2 id="h-request">مساعد إعداد الطلب: من فكرة إلى ملف معتمد</h2>
+        <p>مساعد يحاورك حول فكرتك، ثم يكتب ملف <bdi dir="ltr">request.json</bdi> فيه الأسئلة البحثية، ومعايير الإدراج والاستبعاد، وعبارات البحث. لا يبحث عن أوراق ولا يقرر عنك، ولا يكتب الملف قبل موافقتك.</p>
+      </div>
+
+      <ol class="steps">
+        <li><strong>حمّل الملفين:</strong> ملف التعليمات وملف المثال (أدناه).</li>
+        <li><strong>أنشئ مساعدًا مخصصًا</strong> في أداتك: مشروع في ChatGPT أو Claude، أو Gem في Gemini. الصق نص التعليمات في خانة التعليمات، وارفع ملف المثال.</li>
+        <li><strong>اكتب فكرتك</strong> بجملة أو جملتين، وأجب عن أسئلته (أربعة على الأكثر).</li>
+        <li><strong>راجع الملخص ووافق عليه</strong>، ثم نزّل <bdi dir="ltr">request.json</bdi>. إن لم تستطع أداتك إنشاء ملف، فاطلب منها عرض النص، واحفظه بنفسك بهذا الاسم.</li>
+      </ol>
+
+      <div class="prompts" style="margin-top:1.4rem">
+        <article class="prompt">
+          <div class="prompt-head">
+            <div><p class="stage">أول رسالة للمساعد</p><h3>مثال الورشة</h3></div>
+            <button class="copy" type="button" data-copy="p5">نسخ</button>
+          </div>
+          <pre class="text" id="p5" dir="ltr">I want to start a literature review on how large language models are used to extract information from financial reports.</pre>
+          <p class="note">أو بالعربية: «أريد أن أبدأ مراجعة أدبيات حول ...». يحاورك المساعد بلغتك، ويكتب محتوى الملف بالإنجليزية لأن أغلب الملخصات المفهرسة بها.</p>
+        </article>
+      </div>
+
+      <div class="files">
+        <a class="file" href="files/request_builder_instructions.txt" download>
+          <span class="name">request_builder_instructions.txt</span>
+          <span class="desc">تعليمات المساعد. تُلصق كما هي في خانة التعليمات.</span>
+          <span class="dl">تنزيل ↓</span>
+        </a>
+        <a class="file" href="files/request.example.json" download>
+          <span class="name">request.example.json</span>
+          <span class="desc">مثال لطلب معتمد من الورشة، يرفع مع التعليمات ليتبع المساعد البنية نفسها.</span>
+          <span class="dl">تنزيل ↓</span>
+        </a>
+        <a class="file" href="files/antigravity-skill.zip" download>
+          <span class="name">antigravity-skill.zip</span>
+          <span class="desc">البديل في Antigravity: مهارة تُفك في مجلد <bdi dir="ltr">.agents/skills</bdi> داخل مشروعك، وتحفظ الملف مباشرة.</span>
+          <span class="dl">تنزيل ↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="n8n" aria-labelledby="h-n8n">
+      <div class="sec-head">
+        <p class="sec-num">03</p>
+        <h2 id="h-n8n">سير عمل فرز الأدبيات في n8n</h2>
+        <p>ترفع الطلب المعتمد، فتمر الأوراق بأربع مراحل ثابتة، ثم ينزل ملف Excel ملوّن حسب الأداة، مع أعداد PRISMA جاهزة للمنهجية.</p>
+      </div>
+
+      <div class="flow" aria-label="مراحل سير العمل">
+        <span class="ltr">request.json</span><i>←</i>
+        <span>1 البحث <bdi dir="ltr">OpenAlex</bdi></span><i>←</i>
+        <span>2 التحقق <bdi dir="ltr">Crossref</bdi></span><i>←</i>
+        <span>3 الإثراء <bdi dir="ltr">Semantic Scholar</bdi></span><i>←</i>
+        <span>4 الفرز <bdi dir="ltr">Claude</bdi> + كود يفحص</span><i>←</i>
+        <span class="h">Excel: القرار لك</span>
+      </div>
+
+      <ol class="steps">
+        <li><strong>n8n:</strong> افتح مساحة عمل في n8n Cloud، أو ثبّته على خادمك.</li>
+        <li><strong>مفتاح OpenAlex:</strong> أنشئ حسابًا مجانيًا، واحفظ المفتاح في مكان آمن.</li>
+        <li><strong>مفتاح Claude:</strong> أنشئ مفتاح Anthropic API، واشحن الرصيد من صفحة Billing.</li>
+        <li><strong>الاستيراد والاعتمادات:</strong> استورد ملف سير العمل من <bdi dir="ltr">Import from File</bdi>، ثم أنشئ اعتمادين، واختر كل واحد في عقدته:
+          <ul class="sub">
+            <li>مفتاح OpenAlex من نوع <bdi dir="ltr">Query Auth</bdi>، واسم الحقل <bdi dir="ltr">api_key</bdi>. العقدة: <bdi dir="ltr">OpenAlex: search</bdi></li>
+            <li>مفتاح Anthropic. العقدة: <bdi dir="ltr">AI screens each paper</bdi></li>
+          </ul>
+        </li>
+        <li><strong>الإعداد والتجربة:</strong> في عقدة <bdi dir="ltr">Settings</bdi> ضع بريدك مكان <bdi dir="ltr">your.name@university.edu</bdi>، ثم جرّب بملف المثال (25 ورقة في دقيقة إلى دقيقتين).</li>
+      </ol>
+      <p class="callout"><strong>المفاتيح</strong> تُلصق في n8n مباشرة، ولا تُكتب على الشاشة أو في المحادثة.</p>
+
+      <div class="costs">
+        <div class="cost"><p class="tool">n8n</p><p class="price">مجاني أو مدفوع</p><p>مجاني إن ثبّتّه على خادمك. أو n8n Cloud دون تثبيت، بنحو 20 يورو شهريًا بالدفع السنوي.</p></div>
+        <div class="cost"><p class="tool">Claude API</p><p class="price">رصيد مسبق، يبدأ من 5 دولارات</p><p>يُستخدم في مرحلة الفرز وحدها. ينتهي الرصيد بعد سنة ولا يُسترد.</p></div>
+        <div class="cost"><p class="tool">OpenAlex</p><p class="price">مجاني</p><p>المفتاح المجاني يرفع الحد اليومي.</p></div>
+        <div class="cost"><p class="tool">Crossref · Semantic Scholar</p><p class="price">مجاني</p><p>دون مفتاح.</p></div>
+      </div>
+
+      <div class="files">
+        <a class="file" href="files/literature_review_pipeline.json" download>
+          <span class="name">literature_review_pipeline.json</span>
+          <span class="desc">سير العمل كاملًا: يُستورد في n8n بملف واحد.</span>
+          <span class="dl">تنزيل ↓</span>
+        </a>
+        <a class="file" href="files/n8n_setup_guide.txt" download>
+          <span class="name">n8n_setup_guide.txt</span>
+          <span class="desc">دليل الإعداد (بالإنجليزية): الاعتمادات، والتجربة، وما يفحصه كل جزء، وأعمدة Excel.</span>
+          <span class="dl">تنزيل ↓</span>
+        </a>
+        <a class="file" href="files/request.example.json" download>
+          <span class="name">request.example.json</span>
+          <span class="desc">ملف المثال نفسه، للتجربة الأولى قبل أن تعدّ طلبك.</span>
+          <span class="dl">تنزيل ↓</span>
+        </a>
+      </div>
+
+      <p class="callout"><strong>ما يفحصه الكود دون ذكاء اصطناعي:</strong> أن الاقتباس موجود حرفيًا في الملخص، وأن الدرجة توافق القرار، وأن العنوان متطابق بين الأدوات الثلاث، وألا تضيع ورقة أو تُختلق. والأوراق بلا ملخص تذهب إليك، لا يخمّنها النموذج.</p>
+    </section>
+
+    <section id="agents" aria-labelledby="h-agents">
+      <div class="sec-head">
+        <p class="sec-num">04</p>
+        <h2 id="h-agents">أوامر المراحل للوكلاء</h2>
+        <p>المراحل نفسها مكتوبة أوامرَ لوكيل برمجي، مثل Antigravity، يشغّلها خطوة بخطوة ويحفظ نتيجة كل مرحلة في ملف CSV. للمرجع، أو لمن يفضّل العمل دون n8n.</p>
+      </div>
+      <div class="files">
+        <a class="file" href="files/agent-prompts.zip" download>
+          <span class="name">agent-prompts.zip</span>
+          <span class="desc">خمسة ملفات: إعداد الطلب، ثم OpenAlex، وCrossref، وSemantic Scholar، والفرز مع فحص الهلوسة.</span>
+          <span class="dl">تنزيل ↓</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>
+      <h2>للتواصل</h2>
+      <a href="mailto:falarfaj@kfu.edu.sa"><bdi dir="ltr">falarfaj@kfu.edu.sa</bdi></a>
+    </div>
+    <div>
+      <h2>الصفحة الرئيسية</h2>
+      <a href="/"><bdi dir="ltr">arfajf.sa</bdi></a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('toast'), timer;
+      function say(msg) {
+        toast.textContent = msg; toast.classList.add('show');
+        clearTimeout(timer); timer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      }
+      function fallback(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); return ok;
+      }
+      document.querySelectorAll('.copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = document.getElementById(btn.dataset.copy).textContent;
+          function done(ok) {
+            if (!ok) { say('تعذّر النسخ، حدّد النص وانسخه يدويًا'); return; }
+            btn.classList.add('done'); btn.textContent = 'نُسخ ✓'; say('نُسخ الأمر');
+            setTimeout(function () { btn.classList.remove('done'); btn.textContent = 'نسخ'; }, 1800);
+          }
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+          } else { done(fallback(text)); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+# n8n Literature Review Pipeline: Setup
+
+One workflow, four coloured stages, matching the talk:
+
+Upload `request.json` → **Find** (OpenAlex) → **Verify** (Crossref) → **Enrich** (Semantic Scholar) → **Screen** (AI + code check) → Excel download
+
+The staff member's only steps: upload `request.json` on the form, then review the Excel.
+
+---
+
+## 1. Import
+
+1. In n8n: **Workflows → Import from File** → choose `literature_review_pipeline.json`.
+2. Keep the workflow name or rename it.
+
+## 2. Create and select two credentials
+
+In n8n, open **Credentials → Create credential**:
+
+- **OpenAlex API key:** type *Query Auth*. Name: `api_key`. Value: your free OpenAlex key.
+- **Anthropic account:** type *Anthropic*. Paste your Anthropic API key (add credit on the Billing page first).
+
+Paste keys only into n8n. Never type them into a chat or show them on screen.
+
+Then select each one in its node:
+
+| Node | Select this credential | Check |
+|---|---|---|
+| **OpenAlex: search** | **OpenAlex API key** (Query Auth) | Its Name field must be exactly `api_key` |
+| **AI screens each paper** | **Anthropic account** | Already the default credential type |
+
+Open each node and pick the credential from the dropdown.
+
+**To use OpenAI instead:** in **AI screens each paper**, change *Credential Type* to **OpenAI** and select **OpenAI account**. Then set `llm_provider` and `llm_model` in **Settings** to match.
+
+Crossref and Semantic Scholar need no key.
+
+## 3. Check the Settings node
+
+Open the **Settings** node (first zone). Edit only the lines at the top:
+
+- `contact_email`: replace `your.name@university.edu` with your own email. It is sent to OpenAlex and Crossref (polite pool).
+- `llm_provider`: `'anthropic'` or `'openai'`. It must match the credential you created.
+- `llm_model`: for example `'claude-haiku-5-5'` or `'gpt-4o-mini'`. Use a model your account can access.
+- `include_embeddings`: leave `false` for now. Switch it on later for the "map of the field" visual.
+
+## 4. Dry run
+
+1. Click **Test workflow**. The form opens in a new tab.
+2. Upload `request.example.json` from this folder.
+3. Wait about 1 to 2 minutes for 25 papers. The Excel file downloads from the final page.
+4. In the canvas, open **PRISMA counts** to see the numbers for the slide.
+
+**Tip:** after a good dry run you can pin the output of each stage (open the node, then click the pin icon) to replay it without calling the APIs again.
+
+## 5. What each check does
+
+- **Read request.json** refuses files that are not approved, are missing fields or use an unknown size.
+- **Collect papers** removes duplicates across search strings and drops retractions flagged by OpenAlex.
+- **Crossref check** + **Remove retracted** confirm each DOI and remove retracted papers.
+- **Has abstract?** sends papers without an abstract straight to human screening. The AI never guesses from a title.
+- **Check AI answers** (plain code, no AI):
+  1. The evidence quote must appear word for word in the abstract.
+  2. The score and decision must agree.
+  3. The title must match across OpenAlex, Crossref and Semantic Scholar.
+  4. No paper may be lost or invented (row-count lock).
+
+## 6. The Excel file
+
+Two sheets:
+
+- **Review:** one row per paper, colour-coded so the audience sees what each tool added.
+  - Header colours by source: blue = OpenAlex, green = Crossref, orange = Semantic Scholar, purple = AI and code check, grey = your columns.
+  - Decisions: include in green, maybe in amber, exclude in grey.
+  - Review status: *Verify* in red, *Needs human screening* in amber.
+  - The header row and the first three columns stay visible while scrolling. Filters are on. DOI and PDF links are clickable.
+  - `You: Final decision` and `You: Notes` are shaded light yellow for the reviewer to fill in.
+- **PRISMA:** the counts for the paper (identified, duplicates, retractions, screened, included) and a colour key.
+
+## 7. Known limits (version 1)
+
+- **Snowballing** and **saving to a folder** are not built yet. The `review` and `full` sizes work, but the form page waits until the run finishes.
+- If **no** paper has an abstract, the run stops before the Excel step. This is very unlikely with real searches.
+- Without a Semantic Scholar key, its shared pool sometimes refuses requests. The node retries, then continues without TLDRs instead of failing.
+
+## 8. What was tested
+
+- The Anthropic credential type was tested in the full run (the mock refused calls without the key).
+- Unit tests of every code step on mock data, including a retraction, a 404 DOI, a paper with no DOI, an invented AI quote, an unreadable AI answer and a score/decision contradiction.
+- A full run in n8n 1.123 against mock APIs: form upload → all four stages → Excel download (24 papers, 28 columns).
+- Node settings checked against n8n 2.50.
+- A full live run on 5 December 2026: 25 papers through all four stages, all evidence quotes verified.
+- Run the dry run in step 4 on your own n8n before a real review.
