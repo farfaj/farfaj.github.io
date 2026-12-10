@@ -32,10 +32,12 @@ h1 [lang="ar"]{font-weight:600;line-height:1.28;letter-spacing:0}
 .divider{width:1px;height:.9rem;background:#a1b2aa}
 .portrait{overflow:hidden;position:relative;border:1px solid #c2cec6;padding:.55rem;background:#eef1ea}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:8/9;object-fit:cover;object-position:50% 24%;background:#d3d6d0}
-.connections{border-top:1px solid #a8bcb2;display:flex;gap:clamp(3rem,9vw,11rem);padding-block:1.7rem 2.4rem}
+.connections{border-top:1px solid #a8bcb2;display:flex;flex-wrap:wrap;gap:clamp(3rem,9vw,11rem);padding-block:1.7rem 2.4rem}
 .connections h2{font-size:.89rem;font-weight:500;color:var(--muted);margin-bottom:.24rem}
 .connections a{display:inline-block;font-weight:600;padding-block:.22rem}
 .links{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap}
+.privacy-notice{flex:1 0 100%;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.92rem}
+.privacy-notice p{max-width:42rem}
 html[lang="ar"] .bio,html[lang="ar"] .position{line-height:1.78}
 html[lang="ar"] .institution{letter-spacing:0}
 @media(max-width:760px){.wrap{width:calc(100% - 2.5rem)}.profile{gap:4%;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}h1{font-size:clamp(2.9rem,6.6vw,4rem)}.mast-inner{min-height:66px}}
