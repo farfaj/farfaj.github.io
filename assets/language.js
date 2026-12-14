@@ -3,8 +3,8 @@ const page = document.documentElement;
 const languageNav = document.querySelector('.switcher');
 const photo = document.getElementById('portrait');
 const translations = {
-  en: { direction:'ltr', title:'Dr. Fawaz Khaled Alarfaj · King Faisal University', portrait:'Studio portrait of Dr. Fawaz Khaled Alarfaj' },
-  ar: { direction:'rtl', title:'الدكتور فواز خالد العرفج · جامعة الملك فيصل', portrait:'صورة شخصية للدكتور فواز خالد العرفج' }
+  en: { direction:'ltr', title:'Dr. Fawaz Khaled Alarfaj · King Faisal University', portrait:photo.alt },
+  ar: { direction:'rtl', title:'الدكتور فواز خالد العرفج · جامعة الملك فيصل', portrait:photo.dataset.altAr || 'صورة شخصية للدكتور فواز خالد العرفج' }
 };
 function showLanguage() {
   const language = location.hash === '#ar' ? 'ar' : 'en';
