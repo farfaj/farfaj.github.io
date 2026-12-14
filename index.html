@@ -10,13 +10,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/homepage.css?v=desk-window">
-  <script defer src="assets/language.js?v=desk-window"></script>
+  <link rel="stylesheet" href="assets/homepage.css?v=roles">
+  <script defer src="assets/language.js?v=roles"></script>
 </head>
-<body>
-  <header class="mast">
+<body id="home" class="homepage">
+  <a class="skip-link" href="#roles" data-section="roles"><span data-copy="en">Skip to professional roles</span><span data-copy="ar" lang="ar">تخطَّ إلى الأدوار المهنية</span></a>
+  <header class="mast" id="header">
     <div class="wrap mast-inner">
-      <div class="wordmark"><bdi dir="ltr">arfajf.sa</bdi></div>
+      <a class="wordmark" href="#home" data-section="home"><bdi dir="ltr">arfajf.sa</bdi></a>
+      <button class="menu-toggle" type="button" aria-controls="primary" aria-expanded="false" hidden>
+        <span class="sr-only" data-copy="en">Menu</span><span class="sr-only" data-copy="ar" lang="ar">القائمة</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/><path d="M4 4l16 16M20 4 4 20"/></svg>
+      </button>
+      <nav id="primary" aria-label="Main navigation / القائمة الرئيسية">
+        <a href="#home" data-section="home"><span data-copy="en">Home</span><span data-copy="ar" lang="ar">الرئيسية</span></a>
+        <a href="#about" data-section="about"><span data-copy="en">About</span><span data-copy="ar" lang="ar">نبذة عني</span></a>
+        <a href="#research" data-section="research"><span data-copy="en">Research</span><span data-copy="ar" lang="ar">البحث العلمي</span></a>
+        <a href="#publications" data-section="publications"><span data-copy="en">Publications</span><span data-copy="ar" lang="ar">المنشورات</span></a>
+        <a href="#leadership" data-section="leadership"><span data-copy="en">Leadership</span><span data-copy="ar" lang="ar">القيادة الأكاديمية</span></a>
+        <a href="#teaching" data-section="teaching"><span data-copy="en">Teaching</span><span data-copy="ar" lang="ar">التدريس</span></a>
+        <a href="#contact" data-section="contact"><span data-copy="en">Contact</span><span data-copy="ar" lang="ar">تواصل</span></a>
+      </nav>
       <nav aria-label="Language / اللغة" dir="ltr" class="switcher" hidden>
         <a id="language-en" lang="en" href="#en">English</a>
         <span aria-hidden="true">/</span>
@@ -24,8 +38,8 @@
       </nav>
     </div>
   </header>
-  <main class="wrap">
-    <article class="profile" aria-labelledby="name">
+  <main>
+    <article class="wrap profile" aria-labelledby="name" tabindex="-1">
       <div class="introduction">
         <p class="institution"><span class="rule" aria-hidden="true"></span><span data-copy="en" lang="en">King Faisal University</span><span data-copy="ar" lang="ar" dir="rtl">جامعة الملك فيصل</span></p>
         <h1 id="name"><span data-copy="en" lang="en">Dr. Fawaz<br>Khaled Alarfaj</span><span data-copy="ar" lang="ar" dir="rtl">الدكتور فواز<br>خالد العرفج</span></h1>
@@ -48,8 +62,105 @@
         <img id="portrait" src="assets/fawaz-alarfaj-desk-window.png" width="1000" height="847" alt="Dr. Fawaz Khaled Alarfaj at his desk" data-alt-ar="الدكتور فواز خالد العرفج جالسًا إلى مكتبه" fetchpriority="high">
       </figure>
     </article>
+    <section class="role-band" id="roles" aria-labelledby="roles-title" tabindex="-1">
+      <h2 id="roles-title" class="sr-only"><span data-copy="en">Professional roles</span><span data-copy="ar" lang="ar">الأدوار المهنية</span></h2>
+      <div class="wrap role-list">
+        <a class="role" href="#leadership" data-section="leadership" aria-controls="leadership">
+          <svg class="role-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
+            <path d="M3 17 24 5l21 12H3ZM6 21h36M6 37h36M3 41h42M10 21v16m3-16v16m9-16v16m4-16v16m9-16v16m3-16v16"/>
+            <circle class="accent" cx="24" cy="12" r="1.9"/>
+          </svg>
+          <div>
+            <h3><span data-copy="en">Academic Leader</span><span data-copy="ar" lang="ar">قيادي أكاديمي</span></h3>
+            <p data-copy="en">Academic planning and curriculum development</p>
+            <p data-copy="ar" lang="ar" dir="rtl">التخطيط الأكاديمي وتطوير المناهج الدراسية</p>
+          </div>
+        </a>
+        <a class="role" href="#research" data-section="research" aria-controls="research">
+          <svg class="role-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="15.5"/>
+            <path d="m31 31 3 3m-2 2 4-4 9 9-4 4zM11 23l6-6 6 5 6-8"/>
+            <g class="accent"><circle cx="11" cy="23" r="1.6"/><circle cx="17" cy="17" r="1.6"/><circle cx="23" cy="22" r="1.6"/><circle cx="29" cy="14" r="1.6"/></g>
+          </svg>
+          <div>
+            <h3><span data-copy="en">Researcher</span><span data-copy="ar" lang="ar">باحث</span></h3>
+            <p data-copy="en">Natural language processing, information retrieval and applied AI</p>
+            <p data-copy="ar" lang="ar" dir="rtl">معالجة اللغات الطبيعية واسترجاع المعلومات وتطبيقات الذكاء الاصطناعي</p>
+          </div>
+        </a>
+        <a class="role" href="#teaching" data-section="teaching" aria-controls="teaching">
+          <svg class="role-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
+            <path d="M24 14Q17 8 7 8v26q10 0 17 6 7-6 17-6V8q-10 0-17 6v26M7 13H3v26q12-1 21 3 9-4 21-3V13h-4"/>
+            <path d="M12 16q4 .4 7 2m-7 4q4 .4 7 2m-7 4q4 .4 7 2"/>
+            <path class="accent" d="M30 11v14l3-3 3 1V9"/>
+          </svg>
+          <div>
+            <h3><span data-copy="en">Educator</span><span data-copy="ar" lang="ar">أستاذ جامعي</span></h3>
+            <p data-copy="en">Teaching computer science and supervising student projects</p>
+            <p data-copy="ar" lang="ar" dir="rtl">تدريس علوم الحاسب والإشراف على مشروعات الطلبة</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <div class="wrap details">
+      <section id="about" class="detail" tabindex="-1" aria-labelledby="about-title">
+        <h2 id="about-title"><span data-copy="en">About me</span><span data-copy="ar" lang="ar">نبذة عني</span></h2>
+        <div>
+          <p data-copy="en">I earned my PhD in Computer Science at the University of Essex. My thesis focused on entity finding, a search task in which the goal is to identify people or organizations that match a query.</p>
+          <p data-copy="ar" lang="ar" dir="rtl">حصلت على الدكتوراه في علوم الحاسب من جامعة إسكس. وتناولت أطروحتي استرجاع الكيانات، أي تحديد الأشخاص أو المؤسسات التي تطابق استعلام الباحث في مجموعة من الوثائق.</p>
+          <p data-copy="en">I also hold master’s degrees in Computer Science from the University of Essex and in Information Technology Management from the University of Wollongong.</p>
+          <p data-copy="ar" lang="ar" dir="rtl">أحمل كذلك درجتَي ماجستير، إحداهما في علوم الحاسب من جامعة إسكس والأخرى في إدارة تقنية المعلومات من جامعة وولونغونغ.</p>
+        </div>
+      </section>
+      <section id="research" class="detail" tabindex="-1" aria-labelledby="research-title">
+        <h2 id="research-title"><span data-copy="en">Research</span><span data-copy="ar" lang="ar">البحث العلمي</span></h2>
+        <div>
+          <p data-copy="en">How much of the text around a name does a search engine need to decide whether that person is relevant to a query? My doctoral research explored how to adapt the amount of context to each document.</p>
+          <p data-copy="ar" lang="ar" dir="rtl">عندما يرد اسم شخص في وثيقة، كم يحتاج محرك البحث أن يقرأ من النص المحيط بالاسم لتحديد صلة هذا الشخص بالاستعلام؟ درست في أطروحتي للدكتوراه كيف يتغير حجم السياق المطلوب باختلاف خصائص الوثيقة.</p>
+          <p data-copy="en">I also study how AI can classify legal documents, detect phishing websites and identify misleading information online.</p>
+          <p data-copy="ar" lang="ar" dir="rtl">وأدرس أيضًا توظيف الذكاء الاصطناعي في تصنيف الوثائق القانونية واكتشاف مواقع التصيد الإلكتروني ورصد المعلومات المضللة على الإنترنت.</p>
+        </div>
+      </section>
+      <section id="publications" class="detail" tabindex="-1" aria-labelledby="publications-title">
+        <h2 id="publications-title"><span data-copy="en">Selected publications</span><span data-copy="ar" lang="ar">منشورات مختارة</span></h2>
+        <div>
+          <ul class="papers" lang="en" dir="ltr">
+            <li><a href="https://doi.org/10.1007/s13369-026-11157-6">A Comprehensive Study on Automated Extraction from Financial Reports Using NLP Approaches</a>
+              <small>Arabian Journal for Science and Engineering · 2026</small></li>
+            <li><a href="https://doi.org/10.1016/j.engappai.2025.113304">A real-time large language model framework with attention and embedding representations for misinformation detection</a>
+              <small>Engineering Applications of Artificial Intelligence · 2026</small></li>
+            <li><a href="https://doi.org/10.1007/978-3-319-18117-2_31">Experiments with Query Expansion for Entity Finding</a>
+              <small>Computational Linguistics and Intelligent Text Processing · 2015</small></li>
+          </ul>
+          <a class="more" href="https://scholar.google.com/citations?user=DThAmKkAAAAJ"><span data-copy="en">All publications on Google Scholar</span><span data-copy="ar" lang="ar">جميع المنشورات على الباحث العلمي من Google</span></a>
+        </div>
+      </section>
+      <section id="leadership" class="detail" tabindex="-1" aria-labelledby="leadership-title">
+        <h2 id="leadership-title"><span data-copy="en">Academic leadership</span><span data-copy="ar" lang="ar">القيادة الأكاديمية</span></h2>
+        <div>
+          <p data-copy="en">Since December 2025, I have chaired the Department of Management Information Systems at King Faisal University. I coordinate the department council and faculty committees, oversee teaching assignments and work with colleagues to develop academic programs.</p>
+          <p data-copy="ar" lang="ar" dir="rtl">أتولى رئاسة قسم نظم المعلومات الإدارية بجامعة الملك فيصل منذ ديسمبر ٢٠٢٥. أرأس مجلس القسم، وأنسق أعمال اللجان، وأشرف على توزيع المقررات الدراسية، وأعمل مع زملائي على تطوير البرامج الأكاديمية.</p>
+          <p data-copy="en">At Imam Mohammad Ibn Saud Islamic University, I previously chaired the Department of Computer and Information Sciences and served as Vice Dean for Continuing Education and Community Service at the Applied College.</p>
+          <p data-copy="ar" lang="ar" dir="rtl">وفي جامعة الإمام محمد بن سعود الإسلامية، سبق أن ترأست قسم علوم الحاسب والمعلومات، وتوليت وكالة الكلية التطبيقية للتعليم المستمر وخدمة المجتمع.</p>
+        </div>
+      </section>
+      <section id="teaching" class="detail" tabindex="-1" aria-labelledby="teaching-title">
+        <h2 id="teaching-title"><span data-copy="en">Teaching and supervision</span><span data-copy="ar" lang="ar">التدريس والإشراف</span></h2>
+        <div>
+          <p data-copy="en">I have taught undergraduate and postgraduate courses in programming, databases, natural language processing and compilers.</p>
+          <p data-copy="ar" lang="ar" dir="rtl">درّست لطلبة البكالوريوس والدراسات العليا مقررات في البرمجة وقواعد البيانات ومعالجة اللغات الطبيعية وبناء المترجمات.</p>
+          <p data-copy="en">I supervise student projects in computer science and information systems. If you are considering a research project, send me your question and a short description of the data or methods you plan to use.</p>
+          <p data-copy="ar" lang="ar" dir="rtl">أشرف على مشروعات الطلبة في علوم الحاسب ونظم المعلومات. إذا كانت لديك فكرة لمشروع بحثي، فأرسل إليّ سؤالك البحثي مع وصف موجز للبيانات أو الأساليب التي تنوي استخدامها.</p>
+        </div>
+      </section>
+      <a class="close-detail" href="#roles" data-section="roles" hidden>
+        <span class="sr-only" data-copy="en">Close section</span><span class="sr-only" data-copy="ar" lang="ar">إغلاق القسم</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg>
+      </a>
+    </div>
   </main>
-  <footer class="wrap connections">
+  <footer class="wrap connections" id="contact" tabindex="-1">
     <div class="contact">
       <h2><span data-copy="en" lang="en">Academic correspondence</span><span data-copy="ar" lang="ar" dir="rtl">المراسلات الأكاديمية</span></h2>
       <a href="mailto:falarfaj@kfu.edu.sa"><bdi dir="ltr">falarfaj@kfu.edu.sa</bdi></a>
