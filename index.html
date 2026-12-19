@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/homepage.css?v=roles">
+  <link rel="stylesheet" href="assets/homepage.css?v=reviewed">
   <script defer src="assets/language.js?v=teaching"></script>
 </head>
 <body id="home" class="homepage">
@@ -25,8 +25,6 @@
       <nav id="primary" aria-label="Main navigation / القائمة الرئيسية">
         <a href="#home" data-section="home"><span data-copy="en">Home</span><span data-copy="ar" lang="ar">الرئيسية</span></a>
         <a href="about/" data-page="about"><span data-copy="en">About</span><span data-copy="ar" lang="ar">نبذة عني</span></a>
-        <a href="#research" data-section="research"><span data-copy="en">Research</span><span data-copy="ar" lang="ar">البحث العلمي</span></a>
-        <a href="#publications" data-section="publications"><span data-copy="en">Publications</span><span data-copy="ar" lang="ar">المنشورات</span></a>
         <a href="leadership/" data-page="leadership"><span data-copy="en">Leadership</span><span data-copy="ar" lang="ar">القيادة الأكاديمية</span></a>
         <a href="teaching/" data-page="teaching"><span data-copy="en">Teaching</span><span data-copy="ar" lang="ar">التدريس</span></a>
         <a href="#contact" data-section="contact"><span data-copy="en">Contact</span><span data-copy="ar" lang="ar">تواصل</span></a>
@@ -76,7 +74,7 @@
             <p data-copy="ar" lang="ar" dir="rtl">التخطيط الأكاديمي وتطوير المناهج الدراسية</p>
           </div>
         </a>
-        <a class="role" href="#research" data-section="research" aria-controls="research">
+        <div class="role">
           <svg class="role-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
             <circle cx="20" cy="20" r="15.5"/>
             <path d="m31 31 3 3m-2 2 4-4 9 9-4 4zM11 23l6-6 6 5 6-8"/>
@@ -87,7 +85,7 @@
             <p data-copy="en">Natural language processing, information retrieval and applied AI</p>
             <p data-copy="ar" lang="ar" dir="rtl">معالجة اللغات الطبيعية واسترجاع المعلومات وتطبيقات الذكاء الاصطناعي</p>
           </div>
-        </a>
+        </div>
         <a class="role" href="teaching/" data-page="teaching">
           <svg class="role-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
             <path d="M24 14Q17 8 7 8v26q10 0 17 6 7-6 17-6V8q-10 0-17 6v26M7 13H3v26q12-1 21 3 9-4 21-3V13h-4"/>
@@ -104,29 +102,6 @@
     </section>
 
     <div class="wrap details">
-      <section id="research" class="detail" tabindex="-1" aria-labelledby="research-title">
-        <h2 id="research-title"><span data-copy="en">Research</span><span data-copy="ar" lang="ar">البحث العلمي</span></h2>
-        <div>
-          <p data-copy="en">How much of the text around a name does a search engine need to decide whether that person is relevant to a query? My doctoral research explored how to adapt the amount of context to each document.</p>
-          <p data-copy="ar" lang="ar" dir="rtl">عندما يرد اسم شخص في وثيقة، كم يحتاج محرك البحث أن يقرأ من النص المحيط بالاسم لتحديد صلة هذا الشخص بالاستعلام؟ درست في أطروحتي للدكتوراه كيف يتغير حجم السياق المطلوب باختلاف خصائص الوثيقة.</p>
-          <p data-copy="en">I also study how AI can classify legal documents, detect phishing websites and identify misleading information online.</p>
-          <p data-copy="ar" lang="ar" dir="rtl">وأدرس أيضًا توظيف الذكاء الاصطناعي في تصنيف الوثائق القانونية واكتشاف مواقع التصيد الإلكتروني ورصد المعلومات المضللة على الإنترنت.</p>
-        </div>
-      </section>
-      <section id="publications" class="detail" tabindex="-1" aria-labelledby="publications-title">
-        <h2 id="publications-title"><span data-copy="en">Selected publications</span><span data-copy="ar" lang="ar">منشورات مختارة</span></h2>
-        <div>
-          <ul class="papers" lang="en" dir="ltr">
-            <li><a href="https://doi.org/10.1007/s13369-026-11157-6">A Comprehensive Study on Automated Extraction from Financial Reports Using NLP Approaches</a>
-              <small>Arabian Journal for Science and Engineering · 2026</small></li>
-            <li><a href="https://doi.org/10.1016/j.engappai.2025.113304">A real-time large language model framework with attention and embedding representations for misinformation detection</a>
-              <small>Engineering Applications of Artificial Intelligence · 2026</small></li>
-            <li><a href="https://doi.org/10.1007/978-3-319-18117-2_31">Experiments with Query Expansion for Entity Finding</a>
-              <small>Computational Linguistics and Intelligent Text Processing · 2015</small></li>
-          </ul>
-          <a class="more" href="https://scholar.google.com/citations?user=DThAmKkAAAAJ"><span data-copy="en">All publications on Google Scholar</span><span data-copy="ar" lang="ar">جميع المنشورات على الباحث العلمي من Google</span></a>
-        </div>
-      </section>
       <a class="close-detail" href="#roles" data-section="roles" hidden>
         <span class="sr-only" data-copy="en">Close section</span><span class="sr-only" data-copy="ar" lang="ar">إغلاق القسم</span>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg>

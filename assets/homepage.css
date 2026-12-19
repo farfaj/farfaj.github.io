@@ -175,7 +175,7 @@ html[lang="ar"] .institution{letter-spacing:0}
   font: 500 clamp(1.3rem, 1.9vw, 1.72rem)/1.2 var(--display);
   letter-spacing: -.032em;
 }
-.role h3::after {
+a.role h3::after {
   content: "";
   width: 1.1rem;
   height: 1.1rem;
@@ -185,8 +185,8 @@ html[lang="ar"] .institution{letter-spacing:0}
 [dir=rtl] .role h3::after { transform: rotate(180deg); }
 .role[aria-expanded=true] h3::after { transform: rotate(90deg); }
 .role p { font-size: .96rem; line-height: 1.52; color: var(--muted); margin-top: .55rem; }
-.role:hover h3, .role[aria-expanded=true] h3 { color: var(--teal); }
-.role:hover .role-icon, .role[aria-expanded=true] .role-icon { color: var(--ink); }
+a.role:hover h3, .role[aria-expanded=true] h3 { color: var(--teal); }
+a.role:hover .role-icon, .role[aria-expanded=true] .role-icon { color: var(--ink); }
 .role[aria-expanded=true] { box-shadow: inset 0 -3px var(--teal); }
 .homepage .role:focus-visible { outline-offset: -3px; }
 .homepage .connections { border-top: 0; row-gap: 2rem; padding-block-start: 2.4rem; }
@@ -229,8 +229,8 @@ html:not([data-enhanced]) #primary a { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   #primary a::after, .role h3::after { transition: transform .18s ease; }
   .role h3, .role-icon { transition: color .18s ease; }
-  .role:hover:not([aria-expanded=true]) h3::after { translate: .18rem; }
-  [dir=rtl] .role:hover:not([aria-expanded=true]) h3::after { translate: -.18rem; }
+  a.role:hover:not([aria-expanded=true]) h3::after { translate: .18rem; }
+  [dir=rtl] a.role:hover:not([aria-expanded=true]) h3::after { translate: -.18rem; }
 }
 @media (max-width: 68rem) {
   .homepage { --mast-height: 4.25rem; }
