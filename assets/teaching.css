@@ -1,0 +1,96 @@
+[data-profile-page=teaching] .intro h1 {
+  font-size: clamp(3.3rem, 5.6vw, 5.35rem);
+  text-wrap: balance;
+}
+.teaching-intro {
+  font-size: clamp(1.03rem, 1.3vw, 1.15rem);
+  line-height: 1.74;
+  text-wrap: pretty;
+  color: #334e54;
+}
+.teaching-intro:lang(ar) { line-height: 1.95; }
+.teaching-intro p + p { margin-block-start: .9rem; }
+.course-tools, .school-filter, .course-rows li { display: flex; align-items: center; }
+.course-tools {
+  gap: 1.2rem;
+  justify-content: space-between;
+  padding-block: 1.65rem;
+  border-top: 1px solid #b6c9c1;
+  flex-wrap: wrap;
+}
+.course-tools h2:lang(en), .subject h3:lang(en) {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.16;
+}
+.course-tools h2 { font-size: clamp(2rem, 3vw, 2.7rem); }
+.school-filter { gap: .9rem; max-width: 100%; }
+.school-filter label { color: var(--muted); font-size: .96rem; }
+.school-filter select {
+  font: inherit;
+  font-weight: 500;
+  font-size: .95rem;
+  color: var(--teal);
+  max-width: 100%;
+  min-width: 0;
+  width: min(24rem, 41vw);
+  min-height: 46px;
+  border: 1px solid #94b2a7;
+  border-radius: .25rem;
+  padding: .45rem .7rem;
+  background-color: var(--paper);
+  cursor: pointer;
+}
+.school-filter select:focus-visible { outline: 3px solid #9b5b11; outline-offset: 3px; }
+.subject { padding-block: clamp(1.95rem, 3.2vw, 3.15rem); }
+.subject h3 {
+  text-wrap: pretty;
+  margin: 0;
+  font-size: clamp(1.68rem, 2.3vw, 2.12rem);
+}
+.course-rows { padding: 0; margin: 0; list-style: none; }
+.course-rows li { justify-content: space-between; gap: 1.25rem; align-items: start; }
+.course-rows li:not([hidden]) ~ li:not([hidden]) {
+  border-top: 1px solid var(--line);
+  margin-block-start: 1.28rem;
+  padding-block-start: 1.28rem;
+}
+.course-info h4 {
+  font-size: clamp(1.06rem, 1.5vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -.012em;
+  font-weight: 600;
+  margin: 0 0 .22rem;
+  text-wrap: pretty;
+}
+.course-info h4:lang(ar) { letter-spacing: 0; line-height: 1.65; }
+.course-info p { color: var(--muted); text-wrap: pretty; }
+.course-identifiers {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  flex-shrink: 0;
+  gap: .18rem;
+  font-size: .94rem;
+  padding-block-start: .12rem;
+  font-variant-numeric: tabular-nums;
+}
+.course-code { font: 600 .94rem/1.6 var(--body); color: var(--teal); }
+.course-years { color: var(--muted); }
+@media (max-width: 60rem) {
+  .course-rows li { display: block; }
+  .course-identifiers { flex-direction: row; flex-wrap: wrap; gap: .26rem 1.1rem; margin-block-start: .3rem; }
+}
+@media (max-width: 47.5rem) {
+  [data-profile-page=teaching] .intro h1 { font-size: clamp(2.75rem, 11.6vw, 4rem); }
+  .course-tools { gap: .85rem; }
+  .school-filter { width: 100%; flex-direction: column; align-items: stretch; gap: .3rem; }
+  .school-filter select { width: 100%; font-size: 1rem; }
+  .subject { gap: 1.15rem; }
+  .subject h3 { color: var(--teal); font-size: 1.64rem; }
+}
+@media print {
+  .school-filter { display: none; }
+  .course-rows li, .subject h3 { break-inside: avoid; }
+}

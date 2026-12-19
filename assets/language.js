@@ -4,10 +4,11 @@ const page = document.documentElement;
 const languageNav = document.querySelector('.switcher');
 const photo = document.getElementById('portrait');
 const translations = {
-  en: { direction: 'ltr', title: 'Dr. Fawaz Khaled Alarfaj · King Faisal University', portrait: photo.alt },
-  ar: { direction: 'rtl', title: 'الدكتور فواز خالد العرفج · جامعة الملك فيصل', portrait: photo.dataset.altAr || 'صورة شخصية للدكتور فواز خالد العرفج' }
+  en: { direction: 'ltr', title: 'Dr. Fawaz Khaled Alarfaj · King Faisal University', portrait: photo?.alt },
+  ar: { direction: 'rtl', title: 'الدكتور فواز خالد العرفج · جامعة الملك فيصل', portrait: photo?.dataset.altAr || 'صورة شخصية للدكتور فواز خالد العرفج' }
 };
 
+const interior = document.body.hasAttribute('data-profile-page');
 const primary = document.querySelector('#primary');
 const menu = document.querySelector('.menu-toggle');
 const panels = [...document.querySelectorAll('.detail')];
@@ -62,11 +63,23 @@ function showSection(language, section) {
   currentSection = section;
 }
 
+function pageURL(language, slug) {
+  return (language === 'ar' ? 'ar/' : '') + slug + '/';
+}
+
 function render() {
-  // Preserve the original #en and #ar bookmarks. Arabic sections use #ar/teaching, etc.
+  // Preserve the original #en and #ar bookmarks. Arabic sections use #ar/research, etc.
   const [first, second] = location.hash.slice(1).split('/');
   const language = first === 'ar' ? 'ar' : 'en';
   const slug = first === 'ar' || first === 'en' ? second : first;
+  // Keep previously shared homepage links working after moving sections to their own pages.
+  if (primary && ['about', 'leadership', 'teaching'].includes(slug)) {
+    location.replace(pageURL(language, slug));
+    return;
+  }
+  for (const link of document.querySelectorAll('[data-page]')) {
+    link.href = pageURL(language, link.dataset.page);
+  }
   const section = primary && targets.has(slug) ? slug : 'home';
   const strings = translations[language];
   page.lang = language;
@@ -84,8 +97,13 @@ function render() {
 }
 
 if (primary) {
+  page.dataset.enhanced = '';
   menu.hidden = false;
   menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  primary.addEventListener('click', event => {
+    if (event.target.closest('a')) setMenu(false);
+  });
+  window.addEventListener('pageshow', () => setMenu(false));
   function closeWhenOutside(event) {
     if (!menu.contains(event.target) && !primary.contains(event.target)) setMenu(false);
   }
@@ -115,5 +133,17 @@ if (primary) {
   matchMedia('(max-width: 68rem)').addEventListener('change', () => setMenu(false));
 }
 
-render();
-window.addEventListener('hashchange', render);
+if (interior) {
+  // Both translations share section IDs. Keep the current topic when switching languages.
+  function syncChapter() {
+    const section = document.getElementById(location.hash.slice(1));
+    const hash = section?.matches('.chapter, #courses, #contact') ? location.hash : '';
+    for (const link of languageNav.querySelectorAll('a')) link.hash = hash;
+  }
+  syncChapter();
+  window.addEventListener('hashchange', syncChapter);
+  window.addEventListener('pageshow', syncChapter);
+} else {
+  render();
+  window.addEventListener('hashchange', render);
+}
